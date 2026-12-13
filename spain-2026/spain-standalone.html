@@ -1004,6 +1004,11 @@ select,input[type=date]{margin-left:auto;font:inherit;font-size:.9375rem;color:v
 .tg3 .tile .si svg{width:22px;height:22px}
 
 .hrow{justify-content:flex-end;margin:-4px 14px 8px}
+.transport-stops{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 10px;margin:6px 0;font-size:.875rem}
+.transport-stops dt{color:var(--sub)}
+.transport-stops dd{margin:0;overflow-wrap:anywhere}
+.transport p{margin:5px 0 0}
+.transport-time{font-weight:600}
 
 .pks{overflow-x:auto}
 .pks button{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;line-height:1.15;padding:5px 10px}
@@ -1470,13 +1475,237 @@ var DAYS=[
     extras:[X("a9","Daytime New Year chimes, Portal de Elche",38.3446,-0.4835,"see","Event","Free","o","The daytime celebration is a way to catch the New Year atmosphere before going to the airport.","Listen for the noon chimes.",{tm:"30–60 min if the flight allows",tx:"The city lists the family event from 10:30–13:30 with the chimes at noon."})]
   }
 ];
+var EXTRA_PLACES={
+  d1:[
+    X("p-almudaina","Palau de l’Almudaina exterior",39.5680,2.6475,"see","Architecture","Free outside","o",
+      "Walk around the royal palace next to La Seu for its Gothic façade and views across the bay.","Look for the palace towers from the lower walkway.",
+      {tm:"20–30 min",tx:"The exterior walk fits Christmas Day independently of interior opening hours.",st:"On foot next to the cathedral.",url:"https://fundaciomallorcaturisme.net/en/destinations/palma/"}),
+    X("p-garden","S’Hort del Rei",39.5681,2.6466,"see","Garden","Free","o",
+      "A compact garden beneath the palace walls, with fountains and room for a short break.","Find the water channels and the sculpture.",
+      {tm:"15–30 min",st:"On foot below La Almudaina.",url:"https://turismopalma.com/en/plan-your-visit/nature-and-walks/"}),
+    X("p-llotja","Sa Llotja exterior and Plaça de la Llotja",39.5685,2.6445,"see","Architecture","Free outside","o",
+      "Palma’s Gothic merchants’ hall stands on a square near the harbour. The façade is a good Christmas Day stop.","Look for the small towers and the carved gateway.",
+      {tm:"20–30 min",st:"Walk west from S’Hort del Rei along Passeig de Sagrera.",url:"https://fundaciomallorcaturisme.net/en/destinations/palma/"})
+  ],
+  d2:[
+    X("p-miranda","Miranda dels Lledoners viewpoint",39.7095,2.6224,"view","Viewpoint","Free","o",
+      "Look across the rooftops to the Valldemossa valley from the terrace by Plaça Rubén Darío.","Find Sant Bartomeu’s bell tower below you.",
+      {tm:"15–25 min",st:"Walk from Plaça Cartoixa through Plaça Rubén Darío.",url:"https://www.visitvalldemossa.es/en/valldemossa/"}),
+    X("p-rectoria","Carrer de la Rectoria and Casa Natal de la Beateta",39.7102,2.6250,"see","Walk","Free outside","o",
+      "A short, steep lane with painted saint tiles and the birthplace of Santa Catalina Thomàs at number 5.","Look for the ceramic tiles beside front doors.",
+      {tm:"20–35 min",tx:"The street and exterior are the reliable holiday visit.",st:"Walk downhill from the Charterhouse toward Sant Bartomeu.",url:"https://www.visitvalldemossa.es/en/culture-and-heritage/"}),
+    X("p-bartomeu","Sant Bartomeu church square",39.7100,2.6248,"see","Square","Free outside","o",
+      "A quiet square in the older, lower part of Valldemossa. Look back at the hill you walked down.","Find the church’s bell tower from the square.",
+      {tm:"15–25 min",st:"Walk to Plaça de Santa Catalina Thomàs. Allow time for the uphill return to the bus stop.",url:"https://www.visitvalldemossa.es/en/culture-and-heritage/"}),
+    X("p-baluard","Es Baluard Museum",39.5703,2.6410,"see","Museum","Paid entry","o",
+      "An indoor art option back in Palma after the village trip, in the old city walls above the bay.","Look for where the old walls meet the new museum.",
+      {tm:"1–1.5 h",cy:"Palma de Mallorca",tx:"Check the museum’s holiday hours for 26 December.",st:"Return to Palma on TIB 203, then walk to Porta de Santa Catalina 10.",url:"https://esbaluard.org/en/visit/"})
+  ],
+  d3:[
+    X("v-redonda","Plaça Redona (Plaza Redonda)",39.4741,-0.3769,"see","Square","Free","o",
+      "A small circular courtyard hidden behind the lanes near Plaça de la Reina. Browse any stalls that are open.","Find the fountain at the centre.",
+      {tm:"15–25 min",st:"Walk from Plaça de la Reina through Carrer de Sant Vicent Màrtir.",url:"https://guides.visitvalencia.com/1642744.pdf#page=12"}),
+    X("v-quart","Torres de Quart exterior",39.4753,-0.3834,"see","Architecture","Free outside","o",
+      "Two round stone towers at the western edge of El Carmen. The walls still show marks from past fighting.","Count the marks in the stone facing the avenue.",
+      {tm:"20–30 min",st:"Walk from El Carmen to the west end of Carrer de Quart.",url:"https://cultural.valencia.es/monument/torres-de-quart/"}),
+    X("v-cahh","Centro de Arte Hortensia Herrero",39.4739,-0.3732,"see","Art museum","Paid entry","o",
+      "Contemporary art inside a restored palace on Carrer del Mar. A good indoor option after the cathedral squares.","Look for modern art beside the old stonework.",
+      {tm:"1–1.5 h",tx:"Check the official Sunday calendar and reserve a slot if you want to go in.",st:"Walk to Carrer del Mar 31 from Plaça de la Reina.",url:"https://www.cahh.es/en/"})
+  ],
+  d4:[
+    X("v-colon","Mercat de Colón",39.4696,-0.3687,"eat","Coffee stop","Free to look","o",
+      "A modernist market hall now used for cafés and restaurants. Stop for horchata on the way toward the Turia.","Look for the mosaic decorations on the entrances.",
+      {tm:"30–45 min",st:"Walk from Colón metro or from the old town along Carrer de Colón.",url:"https://mercadocolon.es/"}),
+    X("v-flowers","Pont de les Flors",39.4724,-0.3651,"view","Walk","Free","o",
+      "A short detour over the Turia garden with a view over the path toward the City of Arts and Sciences.","Look for the flowers lining the bridge.",
+      {tm:"15–25 min",st:"Walk from Mercat de Colón to the bridge, or access the garden from the nearby ramps.",url:SRC.turia}),
+    X("v-science","Museu de les Ciències",39.4561,-0.3522,"see","Museum","Paid entry","o",
+      "Hands-on science exhibits inside the long white museum. Choose it as a separate activity from the aquarium.","Pick an exhibit you can try yourself.",
+      {tm:"2–3 h",tx:"Check the official holiday calendar and timed entry.",st:"Tram L10 from Alacant toward Natzaret or Justícia. Get off at Ciutat Arts i Ciències – Justícia.",url:"https://cac.es/museu-de-les-ciencies/"}),
+    X("v-umbracle","Umbracle Christmas market",39.4544,-0.3520,"eat","Christmas","Free entry","o",
+      "Christmas stalls and seasonal activities on the City of Arts and Sciences grounds.","Look for the white arches above the market.",
+      {tm:"30–60 min",tx:"Check the complex’s Christmas programme for activity times.",st:"Tram L10 from Alacant toward Natzaret or Justícia. Get off at Ciutat Arts i Ciències – Justícia.",url:"https://cac.es/web/navidad/?lang=es_ES"})
+  ],
+  d5:[
+    X("a-gabriel","Plaça de Gabriel Miró",38.3438,-0.4847,"see","Square","Free","o",
+      "A shady square with broad fig trees and a fountain, just behind the waterfront.","Look for the figures around the fountain.",
+      {tm:"15–25 min",st:"Walk up from the Explanada toward Carrer de San Francisco.",url:SRC.aliWalk}),
+    X("a-setas","Carrer de Sant Francesc (Calle de las Setas)",38.3445,-0.4858,"see","Walk","Free","o",
+      "A pedestrian street known for its giant mushroom sculptures, a quick detour between Luceros and the waterfront.","Spot the different mushroom colours.",
+      {tm:"15–25 min",st:"Walk from Plaça de Gabriel Miró or Plaza Calvo Sotelo.",url:"https://www.renfe.com/es/es/inspirate/estaciones/alicante-alacant-terminal"}),
+    X("a-maca","MACA contemporary art museum",38.3456,-0.4789,"see","Museum","Free","o",
+      "An indoor stop beside Santa María with Spanish twentieth-century art. It fits the waterfront afternoon.","Find a work by an artist you recognise.",
+      {tm:"45–90 min",tx:"Listed closed 31 December. Check the visitor hours for 29 December.",st:"Walk uphill from Puerta del Mar to Plaça de Santa Maria.",url:"https://alicanteturismo.com/en/museos/museum-of-contemporary-art-of-alicante/"})
+  ],
+  d6:[
+    X("a-santa-maria","Basílica de Santa María exterior",38.3455,-0.4785,"see","Architecture","Free outside","o",
+      "A Gothic church beside MACA. Its façade fits the walk from the waterfront to the lift entrance.","Look for the carved entrance and the two towers.",
+      {tm:"15–25 min",tx:"Sightseeing inside depends on services and visitor hours.",st:"Walk from Postiguet or Puerta del Mar.",url:SRC.aliWalk}),
+    X("a-marq","MARQ Archaeological Museum",38.3548,-0.4772,"see","Museum","Paid entry","o",
+      "An indoor option near the foot of the castle, with exhibits on the province’s past.","Choose a favourite object from the galleries.",
+      {tm:"1–2 h",tx:"The museum lists holiday activities on 30 December. Check exhibit and admission details.",st:"From the castle, take CSB toward Puerta del Mar and get off at MARQ–Castillo (2507). Walk to Plaza del Doctor Gómez Ulla.",url:"https://www.marqalicante.com/en/"}),
+    X("a-san-juan","Playa de San Juan",38.3727,-0.4108,"view","Beach walk","Free","o",
+      "A wide beach and promenade outside the centre. Swap it for another afternoon stop if the weather is clear.","Find a good spot to look north along the beach.",
+      {tm:"2–3 h including tram rides",tx:"Plan this as a separate outing and allow time for the return tram.",st:"TRAM L4 from Luceros toward Plaza de La Coruña. Get off at Plaza de La Coruña and return on L4 toward Luceros.",url:"https://www.tramalacant.es/wp-content/uploadsTram/2026/05/Plano-zonal-tarifario-TRAM-dAlacant.pdf"})
+  ],
+  d7:[
+    X("a-canalejas","Parque de Canalejas",38.3406,-0.4874,"see","Walk","Free","o",
+      "A short waterfront walk between the Explanada and the port bus station. Easy to skip if airport time is tight.","Look for the large ficus trees.",
+      {tm:"20–35 min before departure",st:"Walk west from the Explanada toward Avenida de Loring.",url:SRC.aliWalk}),
+    X("a-luceros","Plaça dels Luceros",38.3459,-0.4907,"see","Square","Free","o",
+      "See the fountain in the square near one of the C6 boarding stops. A brief stop on the way to the airport bus.","Find the sculpted horses around the fountain.",
+      {tm:"10–15 min before departure",st:"Walk from Avenida de Federico Soto. For the airport, board C6 at Luceros stop 3101.",url:SRC.aliBus}),
+    X("a-montaneta","Plaza de la Montañeta",38.3444,-0.4881,"see","Square","Free outdoors","o",
+      "A central square between the old town and Luceros. Pass through on the way back to pick up your bags.","Find the steps leading up to the square.",
+      {tm:"10–20 min before departure",st:"Walk from Plaça de Gabriel Miró or Federico Soto.",url:SRC.aliEvents})
+  ]
+};
+
 DAYS.forEach(function(day){
-  day.extras=day.extras||[];
+  day.extras=(day.extras||[]).concat(EXTRA_PLACES[day.id]||[]);
   day.hc=day.grp;
   day.wx=day.id==="d2";
 });
 var CITY={palma:{n:"Palma",c:"#1d63c9",days:"2 nights"},valencia:{n:"Valencia",c:"#b45309",days:"2 nights"},alicante:{n:"Alicante",c:"#b02a55",days:"2 nights"}};
 var CKEYS=["palma","valencia","alicante"];
+var TRANSIT_SOURCES={
+  a1:"https://nova.emtpalma.cat/maas/api/v1/web/downloadFile?fileId=285#page=3",
+  l10:"https://www.metrovalencia.es/en/check-stations/",
+  nord:"https://www.adif.es/w/valencia-nord",
+  c6:"https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html",
+  csb:"https://alicanteturismo.com/wp-content/uploads/2025/04/termometro_lineaCSB_FINAL_2023_01_24.pdf#page=1",
+  tram:"https://www.tramalacant.es/wp-content/uploadsTram/2026/05/Plano-zonal-tarifario-TRAM-dAlacant.pdf"
+};
+var TRANSIT_STOPS={
+  pmi:["Aeroport – Arribades · stop 547","547 Aeroport Arribades A1 EMT Palma de Mallorca Airport"],
+  pmiDepartures:["Aeroport – Sortides · stop 546","546 Aeroport Sortides A1 EMT Palma de Mallorca Airport"],
+  palmaIn:["Pl. d’Espanya – Estació Intermodal · stop 1078","1078 Plaça d’Espanya Estació Intermodal Palma EMT"],
+  palmaOut:["Pl. d’Espanya – Estació Intermodal · stop 598","598 Plaça d’Espanya Estació Intermodal A1 bus stop Palma"],
+  tib:["Estació Intermodal (bus) · stop 40036","Estació Intermodal TIB Palma Plaça d’Espanya"],
+  valldemossaIn:["Valldemossa 2 · stop 63001","TIB bus stop Valldemossa 2 63001 Mallorca"],
+  valldemossaOut:["Valldemossa 1 · stop 63002","TIB bus stop Valldemossa 1 63002 Mallorca"],
+  vlc:["Aeroport metro · ground floor of the regional flights terminal","Aeroport Metrovalencia station VLC"],
+  xativa:["Xàtiva metro · beside Estació del Nord","Xàtiva Metrovalencia, València"],
+  alacant:["Alacant tram station · access from Carrer d’Alacant or via Xàtiva metro","Alacant L10 Metrovalencia station Valencia"],
+  arts:["Ciutat Arts i Ciències – Justícia","Ciutat Arts i Ciències Justícia Metrovalencia tram stop"],
+  aquarium:["Oceanogràfic tram stop","Oceanogràfic Metrovalencia tram stop Valencia"],
+  nord:["València–Estació del Nord · Carrer de Xàtiva 24","València Estació del Nord Carrer de Xàtiva 24"],
+  terminal:["Alicante/Alacant-Terminal · Avenida de Salamanca","Alicante Alacant Terminal railway station"],
+  valBus:["Estació d’Autobusos de València · Av. Menéndez Pidal 13","Estació d’Autobusos de València Avenida Menéndez Pidal 13"],
+  aliBus:["Estación de Autobuses de Alicante · Muelle de Poniente","Estación de Autobuses de Alicante Muelle de Poniente"],
+  castleBus:["Puerta del Mar · CSB stop 4300","Puerta del Mar Lanzadera Castillo Santa Bárbara Alicante 4300"],
+  castle:["Castillo Santa Bárbara · shuttle terminus","Castillo de Santa Bárbara shuttle stop Alicante"],
+  lucerosTram:["Luceros TRAM station","Luceros TRAM station Alicante"],
+  laCoruna:["Plaza de La Coruña TRAM stop","Plaza La Coruña TRAM line 4 Alicante"],
+  lucerosBus:["Luceros · C6 stop 3101","Luceros C6 bus stop 3101 Alicante airport"],
+  estacionBus:["Estación–Avenida · C6 stop 2900","Estación Avenida C6 bus stop 2900 Alicante Salamanca"],
+  alc:["Aeropuerto – Airport · terminal bus area, level −2","Alicante Elche Airport terminal bus stop Alicante"]
+};
+var TRANSIT_LEGS={
+  palmaArrival:{
+    name:"EMT bus A1 · Palma Airport to city centre",board:"pmi",toward:"Passeig Mallorca – Jaume III (Palma Centre)",off:"palmaIn",
+    sameDay:"25 Dec holiday timetable: 08:45, 09:00, 09:15 and 09:30 are among the published departures. Take the next bus after collecting your bags.",
+    url:TRANSIT_SOURCES.a1
+  },
+  valldemossa:{
+    name:"TIB bus 203 · Palma to Valldemossa",board:"tib",toward:"Port de Sóller via Valldemossa and Deià",off:"valldemossaIn",
+    sameDay:"26 Dec: 09:45 → 10:30. Later options are 11:00 → 11:45 and 12:00 → 12:45.",
+    note:"At the underground bus station, check the departure screen for the boarding bay.",url:SRC.tibTimes
+  },
+  valldemossaReturn:{
+    name:"TIB bus 203 · Valldemossa to Palma",board:"valldemossaOut",toward:"Palma – Estació Intermodal",off:"tib",
+    sameDay:"26 Dec: 14:25 → 15:00 or 15:45 → 16:20.",
+    note:"Use Valldemossa 1 on the Palma side of the road. It is the opposite direction from the morning drop-off.",url:SRC.tibTimes
+  },
+  palmaDeparture:{
+    name:"EMT bus A1 · Palma city centre to Airport",board:"palmaOut",toward:"Aeroport",off:"pmiDepartures",
+    note:"Use stop 598, across from the city-bound stop 1078. Sortides is the departures stop. Use the Sunday timetable for 27 Dec and work back from your booked flight.",
+    url:TRANSIT_SOURCES.a1
+  },
+  valenciaArrival:{
+    name:"Metrovalencia L3 or L5 · Valencia Airport to city centre",board:"vlc",toward:"L3 Rafelbunyol or L5 Marítim",off:"xativa",
+    note:"Either line takes you directly to Xàtiva. Use the airport fare at the ticket machine.",url:SRC.metro
+  },
+  artsOut:{
+    name:"Metrovalencia tram L10 · City of Arts and Sciences",board:"alacant",toward:"Natzaret or Ciutat Arts i Ciències – Justícia",off:"arts",
+    note:"Either destination works for the Science Museum and Umbracle. For the Oceanogràfic, board a Natzaret service and ride one stop farther to Oceanogràfic.",
+    url:TRANSIT_SOURCES.l10
+  },
+  artsBack:{
+    name:"Metrovalencia tram L10 · City of Arts and Sciences to centre",board:"arts",toward:"Alacant",off:"alacant",
+    note:"If leaving from the aquarium, you can board the same city-bound service at Oceanogràfic.",url:TRANSIT_SOURCES.l10
+  },
+  renfe:{
+    name:"Direct Renfe Euromed · Valencia to Alicante",board:"nord",toward:"Alacant/Alicante-Terminal",off:"terminal",
+    sameDay:"29 Dec: Euromed 01071 at 10:20 → 12:39 or Euromed 01101 at 13:23 → 15:40.",
+    note:"Match the train number on your ticket to the departure screen at Nord for the platform. Xàtiva is the nearby metro stop.",
+    url:TRANSIT_SOURCES.nord,tickets:SRC.renfe,timetable:SRC.renfeTimes
+  },
+  alsa:{
+    name:"ALSA direct coach · alternative to the train",board:"valBus",toward:"Alicante · choose a direct journey",off:"aliBus",
+    note:"Select the two main bus stations in the booking search. Your ticket and the station screens give the particular service and boarding bay.",url:SRC.alsa
+  },
+  castleOut:{
+    name:"Vectalia shuttle CSB · up to Santa Bárbara Castle",board:"castleBus",toward:"Castillo Santa Bárbara",off:"castle",
+    note:"The shuttle also calls at Postiguet–Pasarela (2608) and MARQ–Gómez Ulla (4024). If you prefer the paid lift, use the entrance on Avenida Juan Bautista Lafora, opposite Postiguet beach.",url:TRANSIT_SOURCES.csb
+  },
+  castleBack:{
+    name:"Vectalia shuttle CSB · back to the waterfront",board:"castle",toward:"Puerta del Mar",off:"castleBus",
+    note:"For MARQ, get off at MARQ–Castillo (2507). You can also use the lift or walk down via Santa Cruz if the paths are dry.",url:TRANSIT_SOURCES.csb
+  },
+  beachOut:{
+    name:"Optional TRAM L4 · Playa de San Juan",board:"lucerosTram",toward:"Plaza de La Coruña",off:"laCoruna",
+    note:"Use this outing if you add Playa de San Juan to the day. Walk from the stop to the seafront.",url:TRANSIT_SOURCES.tram
+  },
+  beachBack:{
+    name:"Optional TRAM L4 · Playa de San Juan to Alicante",board:"laCoruna",toward:"Luceros",off:"lucerosTram",
+    note:"Follow the display for L4 to Luceros. Some trams on the beach loop use other lines.",url:TRANSIT_SOURCES.tram
+  },
+  airport:{
+    name:"Vectalia bus C6 · Alicante city centre to Airport",board:"lucerosBus",alternateBoard:"estacionBus",toward:"Aeropuerto",off:"alc",
+    note:"On 31 Dec, check Vectalia for holiday changes before leaving. Published times start at Puerta del Mar. Luceros and Estación–Avenida are later stops on the airport-bound loop.",
+    url:TRANSIT_SOURCES.c6
+  }
+};
+
+function dayTransit(D){
+  var ids=[],stop=stay();
+  if(D.kind==="arrive"&&stop.arr==="PMI"&&D.b==="palma")ids.push("palmaArrival");
+  if(D.th.id==="d2"&&(D.b==="palma"||(D.b==="valldemossa"&&D.mc==="palma")))ids.push("valldemossa");
+  if(D.th.id==="d2"&&D.b==="palma")ids.push("valldemossaReturn");
+  if(D.kind==="move"&&D.mc==="palma"&&D.b==="valencia")ids.push("palmaDeparture","valenciaArrival");
+  if(D.kind==="arrive"&&stop.arr==="VLC"&&D.b==="valencia")ids.push("valenciaArrival");
+  if(D.th.id==="d4")ids.push("artsOut","artsBack");
+  if(D.kind==="move"&&D.mc==="valencia"&&D.b==="alicante")ids.push("renfe","alsa");
+  if(D.th.id==="d6")ids.push("castleOut","castleBack","beachOut","beachBack");
+  if(D.kind==="last"&&D.b==="alicante"&&stop.dep==="ALC")ids.push("airport");
+  return ids;
+}
+
+function transitRows(D){
+  var dates={palmaArrival:"2026-12-25",valldemossa:"2026-12-26",valldemossaReturn:"2026-12-26",renfe:"2026-12-29"};
+  var ids=dayTransit(D);
+  if(!ids.length)return "";
+  function link(url,label){
+    return '<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>';
+  }
+  function stopLink(id){
+    var stop=TRANSIT_STOPS[id];
+    return link("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(stop[1]),stop[0]);
+  }
+  return '<div class="group transport">'+ids.map(function(id){
+    var l=TRANSIT_LEGS[id];
+    var timing=l.sameDay&&D.date===dates[id]?'<p class="sm transport-time">'+esc(l.sameDay)+'</p>':"";
+    var links=link(l.url,l.tickets?"Station information":"Official route or timetable");
+    if(l.tickets)links+=' · '+link(l.tickets,"Book with Renfe");
+    if(l.timetable)links+=' · '+link(l.timetable,"Renfe timetable data");
+    return '<div class="row"><div class="grow"><b>'+esc(l.name)+'</b><dl class="transport-stops">'+
+      '<dt>Board</dt><dd>'+stopLink(l.board)+(l.alternateBoard?' or '+stopLink(l.alternateBoard):'')+'</dd>'+
+      '<dt>Toward</dt><dd>'+esc(l.toward)+'</dd><dt>Get off</dt><dd>'+stopLink(l.off)+'</dd></dl>'+
+      timing+(l.note?'<p class="sm">'+esc(l.note)+'</p>':'')+'<p class="sm">'+links+'</p></div></div>';
+  }).join("")+'</div>';
+}
+
 var P={},ALL=[];
 DAYS.forEach(function(d,di){d.i=di;[["stops",false],["extras",true]].forEach(function(g){d[g[0]].forEach(function(s,i){s.day=di;s.idx=g[1]?-1:i;s.city=s.f.city||d.grp;P[s.id]=s;ALL.push(s)})})});
 function daysOf(g){return DAYS.filter(function(d){return d.grp===g})}
@@ -1556,6 +1785,8 @@ function vDay(){
   h+='<div class="row"><span class="k">Weather</span><span class="v">'+(w?'<span class="wx">'+ic(wxIcon(w.code))+'<b>'+deg(w.hi)+' / '+deg(w.lo)+'</b> · rain chance '+(w.pp==null?"n/a":w.pp+"%")+(w.sun?' · sunset '+w.sun:'')+'</span>':esc(th.clim)+'<span class="sm" style="display:block">Live forecast appears here about two weeks before the trip.</span>')+'</span></div>';
   if(CKEYS.indexOf(g)>-1)h+=hotelRow({hc:g,startPt:th.startPt});
   h+='</div>';
+  var transport=transitRows(D);
+  if(transport)h+='<div class="sech"><span>Public transport</span></div>'+transport;
   var eo=evOnDay(D);if(eo.length)h+='<div class="callout"><b>Happening today</b>'+eo.map(function(e){return esc(e.t)+(e.f?' (free)':'')}).join(' · ')+' <button class="lnk" data-act="more-open">See events</button></div>';
   if(th.wrule&&D.kind!=="move")h+='<div class="callout w"><b>Weather rule</b>'+esc(th.wrule)+'</div>';
   var n=listCount({stops:D.pl,extras:D.exo});
@@ -1734,6 +1965,7 @@ var GM={p3:"Parc de la Mar, Palma",p5:"Plaça Cartoixa, Valldemossa",p7:"Plaça 
 var URLS={p2:SRC.cathedral,p3:SRC.palmaMarket,p5:SRC.cartuja,p6:SRC.cartuja,v3:SRC.valEvents,v4:SRC.valMarket,v5:SRC.silk,
   v6:SRC.turia,v7:SRC.aquarium,a1:SRC.aliWalk,a3:SRC.aliWalk,a4:SRC.aliEvents,a5:SRC.castle,a6:SRC.aliWalk,
   a7:SRC.aliEvents,a8:SRC.aliWalk,a9:SRC.aliEvents};
+ALL.forEach(function(place){if(place.f.url)URLS[place.id]=place.f.url});
 function mapStays(){var out=[];ITIN.forEach(function(D){var o=out[D.sg];if(!o){o=out[D.sg]={g:D.sg,c:D.row?D.row.c:D.b,days:[]}}o.days.push(D)});return out.filter(Boolean)}
 function mapDays(){return mapSg==="all"?ITIN:ITIN.filter(function(D){return D.sg===mapSg})}
 function mapScope(){var ids={};mapDays().forEach(function(D){D.all.forEach(function(id){ids[id]=1})});if(mapSg==="all")ALL.forEach(function(s){if(inList(s))ids[s.id]=1});return ALL.filter(function(s){return ids[s.id]})}
@@ -2021,7 +2253,7 @@ function vMore(){
   return h}
 
 /* ================= PHASE 1: update, backup, where to stay ================= */
-var APP_VERSION="1.0.1",SCHEMA=3;
+var APP_VERSION="1.1.0",SCHEMA=3;
 function pad2(n){return("0"+n).slice(-2)}
 function today(){var d=new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())}
 var WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -2082,7 +2314,7 @@ function migrate(){
 if(typeof loadErr!=="undefined"&&loadErr){var rr=restoreLatest();setTimeout(function(){toast(rr?"Your saved data was recovered from the backup of "+rr:"Saved data could not be read")},600)}
 var wasExisting=!!store.schema;
 migrate();dailyBackup(false);
-var NEWIN={};
+var NEWIN={"1.1.0":{trip:"Day ideas now include exact public transport stops and more places you can add."}};
 (function(){var seen=store.seenVer;
   if(seen!==APP_VERSION){
     if((seen||wasExisting)&&NEWIN[APP_VERSION]){store.newTabs=store.newTabs||{};Object.keys(NEWIN[APP_VERSION]).forEach(function(k){store.newTabs[k]={v:APP_VERSION,t:NEWIN[APP_VERSION][k]}})}
@@ -2592,6 +2824,8 @@ function printHtml(){
     h+='<section class="pd"><h2>Day '+(D.i+1)+' · '+D.dow+' '+D.dm+' · '+esc(D.title)+'</h2>';
     h+='<p class="pm">'+(D.kind==="last"?esc(D.sleep):'Sleep in: <b>'+esc(D.sleep)+'</b>')+'</p>';
     h+='<p><b>Getting there:</b> '+esc(D.trans)+'</p><p><b>Start:</b> '+esc(D.start)+'</p><p><b>Budget idea:</b> '+esc(D.th.budget)+' (estimate)</p>';
+    var transport=transitRows(D);
+    if(transport)h+='<h3>Public transport</h3>'+transport;
     var pl=D.pl.concat(D.exo),mine=pl.filter(function(x){return store.list[x.id]}),rest=pl.filter(function(x){return !store.list[x.id]});
     if(!any){mine=D.pl;rest=D.exo}
     var row=function(x){return'<li><b>'+(store.done[x.id]?"✓ ":"")+esc(x.n)+'</b>'+(x.t?' · '+esc(x.t):'')+' · '+esc(x.c)+'<br>'+esc(x.why)+'<br>'+a(mapsPlace(x),"Google Maps")+(URLS[x.id]?' · '+a(URLS[x.id],"Official website"):'')+'</li>'};
