@@ -1589,8 +1589,8 @@ var TRANSIT_STOPS={
   alacant:["Alacant tram station · access from Carrer d’Alacant or via Xàtiva metro","Alacant L10 Metrovalencia station Valencia"],
   arts:["Ciutat Arts i Ciències – Justícia","Ciutat Arts i Ciències Justícia Metrovalencia tram stop"],
   aquarium:["Oceanogràfic tram stop","Oceanogràfic Metrovalencia tram stop Valencia"],
-  nord:["València–Estació del Nord · Carrer de Xàtiva 24","València Estació del Nord Carrer de Xàtiva 24"],
-  terminal:["Alicante/Alacant-Terminal · Avenida de Salamanca","Alicante Alacant Terminal railway station"],
+  nord:["València–Estació del Nord · Carrer de Xàtiva 24","39.4669305,-0.3772239"],
+  terminal:["Alicante/Alacant-Terminal · Avenida de Salamanca 1","38.3447127,-0.4955241"],
   valBus:["Estació d’Autobusos de València · Av. Menéndez Pidal 13","Estació d’Autobusos de València Avenida Menéndez Pidal 13"],
   aliBus:["Estación de Autobuses de Alicante · Muelle de Poniente","Estación de Autobuses de Alicante Muelle de Poniente"],
   castleBus:["Puerta del Mar · CSB stop 4300","Puerta del Mar Lanzadera Castillo Santa Bárbara Alicante 4300"],
@@ -1638,7 +1638,7 @@ var TRANSIT_LEGS={
   renfe:{
     name:"Direct Renfe Euromed · Valencia to Alicante",board:"nord",toward:"Alacant/Alicante-Terminal",off:"terminal",
     sameDay:"29 Dec: Euromed 01071 at 10:20 → 12:39 or Euromed 01101 at 13:23 → 15:40.",
-    note:"Match the train number on your ticket to the departure screen at Nord for the platform. Xàtiva is the nearby metro stop.",
+    note:"Use Renfe to plan the journey between cities and the map pins to find the stations. Skip the Google Maps bus 19 to bus 22 suggestion. Those buses run in different cities. Xàtiva is the nearest metro stop to Nord. Check the station departure screen for your train's platform.",
     url:TRANSIT_SOURCES.nord,tickets:SRC.renfe,timetable:SRC.renfeTimes
   },
   alsa:{
@@ -2253,7 +2253,7 @@ function vMore(){
   return h}
 
 /* ================= PHASE 1: update, backup, where to stay ================= */
-var APP_VERSION="1.1.0",SCHEMA=3;
+var APP_VERSION="1.1.1",SCHEMA=3;
 function pad2(n){return("0"+n).slice(-2)}
 function today(){var d=new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())}
 var WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -2314,7 +2314,7 @@ function migrate(){
 if(typeof loadErr!=="undefined"&&loadErr){var rr=restoreLatest();setTimeout(function(){toast(rr?"Your saved data was recovered from the backup of "+rr:"Saved data could not be read")},600)}
 var wasExisting=!!store.schema;
 migrate();dailyBackup(false);
-var NEWIN={"1.1.0":{trip:"Day ideas now include exact public transport stops and more places you can add."}};
+var NEWIN={"1.1.1":{trip:"Day 5 now has precise train station pins and clearer booking directions."},"1.1.0":{trip:"Day ideas now include exact public transport stops and more places you can add."}};
 (function(){var seen=store.seenVer;
   if(seen!==APP_VERSION){
     if((seen||wasExisting)&&NEWIN[APP_VERSION]){store.newTabs=store.newTabs||{};Object.keys(NEWIN[APP_VERSION]).forEach(function(k){store.newTabs[k]={v:APP_VERSION,t:NEWIN[APP_VERSION][k]}})}
