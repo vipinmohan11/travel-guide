@@ -1423,19 +1423,19 @@ var DAYS=[
   {
     id:"d5",grp:"alicante",cy:"Alicante",sleep:"alicante",
     title:"Direct train to Alicante and the waterfront",area:"Alicante · promenade and port",
-    lede:"Travel late morning, drop your bags, then follow the tiled promenade toward the port and beach.",
-    trans:"Renfe schedules direct Euromed 01071 on 29 December, 10:20 from València–Estació del Nord → 12:39 at Alicante/Alacant-Terminal. The later Euromed 01101 runs 13:23 → 15:40. Check availability and the station on your ticket.",
+    lede:"Drop your bags in Alicante, then follow the tiled promenade toward the port and beach.",
+    trans:"On 29 December, take direct Renfe Euromed 01101. Depart València–Estació del Nord at 13:23 and arrive at Alicante/Alacant-Terminal at 15:40.",
     start:"València–Estació del Nord",startPt:{n:"Alicante/Alacant-Terminal",lat:38.3445,lng:-0.4943},
     budget:"€35–60",budgetNote:"Per adult for an indicative train fare and casual meals. Use Renfe for the actual fare.",
     clim:"Alicante’s December daytime highs average about 17°C. Pack a layer for the sea breeze.",
-    getting:["Search Renfe for València–Estació del Nord → Alicante/Alacant-Terminal and pick a direct service.","Works shifted some trains from Joaquín Sorolla to Nord. Use the station shown on the ticket.","If train times do not suit, a direct ALSA coach connects the main city bus stations."],
+    getting:["At València–Estació del Nord, check the departure board for your Euromed toward Alicante/Alacant-Terminal.","Works shifted some trains from Joaquín Sorolla to Nord. Use the station shown on the ticket.","If train times do not suit, a direct ALSA coach connects the main city bus stations."],
     rain:["Keep the waterfront walk short and use a café or an open old-town museum between showers."],
     facts:["The Explanada follows the old harbourfront and is laid in a wave pattern.","Postiguet is the city beach below Mount Benacantil."],
     spot:["Follow the wave pattern in the promenade","Look for boats in the marina","Find the castle from the beach"],
     stops:[
-      S("a1","Explanada de España",38.3434,-0.4833,"see","15:00","Free","m","A palm-lined walk over the famous wave-patterned paving. Start near Casa Carbonell.","Look for the pattern changing as you walk.",{tm:"30–45 min",i:["Wave mosaic","Casa Carbonell exterior","Palm-lined promenade"]}),
-      S("a2","Alicante marina and Puerta del Mar",38.3438,-0.4794,"view","15:45","Free","g","Look back at the city and the castle from the water’s edge.","Find the castle at the top of the hill.",{tm:"30–45 min"}),
-      S("a3","Playa del Postiguet",38.3456,-0.4761,"view","16:30","Free","m","A short beach walk with Mount Benacantil behind you. Good near sunset if the sky is clear.","Look for the face-like outline of the rock.",{tm:"30–60 min"})
+      S("a1","Explanada de España",38.3434,-0.4833,"see","16:45","Free","m","A palm-lined walk over the famous wave-patterned paving. Start near Casa Carbonell.","Look for the pattern changing as you walk.",{tm:"30–45 min",i:["Wave mosaic","Casa Carbonell exterior","Palm-lined promenade"]}),
+      S("a2","Alicante marina and Puerta del Mar",38.3438,-0.4794,"view","17:15","Free","g","Look back at the city and the castle from the water’s edge.","Find the castle at the top of the hill.",{tm:"20–25 min"}),
+      S("a3","Playa del Postiguet",38.3456,-0.4761,"view","17:40","Free","m","A short beach walk with Mount Benacantil behind you. Good near sunset if the sky is clear.","Look for the face-like outline of the rock.",{tm:"30–60 min"})
     ],
     extras:[X("a4","Monumental Nativity at City Hall",38.3453,-0.4812,"see","Christmas","Free","o","Oversized nativity figures in the city hall square.","See how many figures you can spot.",{tm:"15–30 min",tx:"The city lists the display from 4 December to 7 January."})]
   },
@@ -1637,7 +1637,7 @@ var TRANSIT_LEGS={
   },
   renfe:{
     name:"Direct Renfe Euromed · Valencia to Alicante",board:"nord",toward:"Alacant/Alicante-Terminal",off:"terminal",
-    sameDay:"29 Dec: Euromed 01071 at 10:20 → 12:39 or Euromed 01101 at 13:23 → 15:40.",
+    sameDay:"29 Dec · Euromed 01101 · Departs 13:23 → Arrives 15:40",
     note:"Use Renfe to plan the journey between cities and the map pins to find the stations. Skip the Google Maps bus 19 to bus 22 suggestion. Those buses run in different cities. Xàtiva is the nearest metro stop to Nord. Check the station departure screen for your train's platform.",
     url:TRANSIT_SOURCES.nord,tickets:SRC.renfe,timetable:SRC.renfeTimes
   },
@@ -1874,7 +1874,7 @@ function vTips(){
   sec("Trains, tickets and transport",ul([
     "<b>Palma:</b> "+link(SRC.palmaBus,"EMT A1 airport bus")+" and "+link(SRC.tibTimes,"TIB 203 holiday timetable")+".",
     "<b>Valencia:</b> "+link(SRC.metro,"metro lines 3 and 5")+" connect the airport to Xàtiva.",
-    "<b>To Alicante on 29 December:</b> direct Euromed 01071 at 10:20 → 12:39 or Euromed 01101 at 13:23 → 15:40. Book on "+link(SRC.renfe,"Renfe")+" and check the station on your ticket during "+link(SRC.works,"the rail works")+". "+link(SRC.renfeTimes,"Renfe timetable source")+".",
+    "<b>To Alicante on 29 December:</b> direct Euromed 01101 departs València–Estació del Nord at 13:23 and arrives at Alicante/Alacant-Terminal at 15:40. Check "+link(SRC.renfe,"Renfe")+" for tickets and service updates. Check the station on your ticket during "+link(SRC.works,"the rail works")+". "+link(SRC.renfeTimes,"Renfe timetable source")+".",
     "<b>Alicante:</b> "+link(SRC.aliBus,"C6 airport bus")+" from Luceros or Estación–Avenida. Check holiday departures and allow time for airport check-in."
   ]));
   sec("Restaurants: the unwritten rules",ul([
@@ -2253,7 +2253,7 @@ function vMore(){
   return h}
 
 /* ================= PHASE 1: update, backup, where to stay ================= */
-var APP_VERSION="1.1.1",SCHEMA=3;
+var APP_VERSION="1.1.2",SCHEMA=3;
 function pad2(n){return("0"+n).slice(-2)}
 function today(){var d=new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())}
 var WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -2314,7 +2314,7 @@ function migrate(){
 if(typeof loadErr!=="undefined"&&loadErr){var rr=restoreLatest();setTimeout(function(){toast(rr?"Your saved data was recovered from the backup of "+rr:"Saved data could not be read")},600)}
 var wasExisting=!!store.schema;
 migrate();dailyBackup(false);
-var NEWIN={"1.1.1":{trip:"Day 5 now has precise train station pins and clearer booking directions."},"1.1.0":{trip:"Day ideas now include exact public transport stops and more places you can add."}};
+var NEWIN={"1.1.2":{trip:"Day 5 now uses the 13:23 train to Alicante, with waterfront stops after arrival."},"1.1.1":{trip:"Day 5 now has precise train station pins and clearer booking directions."},"1.1.0":{trip:"Day ideas now include exact public transport stops and more places you can add."}};
 (function(){var seen=store.seenVer;
   if(seen!==APP_VERSION){
     if((seen||wasExisting)&&NEWIN[APP_VERSION]){store.newTabs=store.newTabs||{};Object.keys(NEWIN[APP_VERSION]).forEach(function(k){store.newTabs[k]={v:APP_VERSION,t:NEWIN[APP_VERSION][k]}})}
