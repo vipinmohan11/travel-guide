@@ -55,6 +55,11 @@ tools/verify-coords.mjs              compare a city's pins with OpenStreetMap (r
   - `index.html`: web version (for GitHub Pages)
   - `barcelona-standalone.html`: standalone file for Android
 
+- `spain-2026/`: 7 days in Palma, Valencia and Alicante, 25-31 Dec 2026
+  - `index.html`: installable web guide
+  - `spain-standalone.html`: standalone file for phones
+  - [Open the guide](https://vipinmohan11.github.io/travel-guide/spain-2026/)
+
 ## Licences
 
 - Code (`planner/*.js`, `planner/*.html`, `planner/*.css`, `tools/`, `schema/`): MIT, see `LICENSE`
