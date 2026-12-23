@@ -952,13 +952,6 @@ select,input[type=date]{margin-left:auto;font:inherit;font-size:.9375rem;color:v
 .msegs button{flex:0 0 auto!important;white-space:nowrap;padding:0 10px!important}
 .spin{min-width:28px;height:28px;border-radius:7px;background:var(--c);color:#fff;border:2px solid #fff;font:700 13px/24px var(--f);text-align:center;padding:0 5px;box-sizing:border-box;white-space:nowrap}
 
-.ft{display:inline-block;font-size:.6875rem;font-weight:600;padding:2px 8px;border-radius:99px;margin:0 4px 2px 0;border:1px solid var(--line);background:var(--fill);color:var(--fg)}
-.ft-veg{border-color:#1b7f3f;background:rgba(27,127,63,.14)}
-.ft-pork,.ft-maybepork{border-color:#c0392b;background:rgba(192,57,43,.14)}
-.ft-beef{border-color:#8a5a2b;background:rgba(138,90,43,.16)}
-.ft-meat{border-color:#7a4b8c;background:rgba(122,75,140,.14)}
-.ft-fish{border-color:#0b63ce;background:rgba(11,99,206,.14)}
-.ft-alcohol{border-color:#8e8e93}
 
 .sg{margin-top:14px}
 .srow{gap:12px;padding:8px 14px;min-height:46px}
@@ -1174,9 +1167,7 @@ h1.h2{font-size:1.75rem;line-height:1.18}
 .ed ul{margin:0;padding:0 0 0 18px}
 .ed li{margin:0 0 10px;line-height:1.5;font-size:1rem}
 .ed li a{font-size:.875rem;font-weight:500}
-.dish{margin:0}
-.dish dt{font-weight:600;font-size:1rem;margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.dish dd{margin:3px 0 0;color:var(--sub);font-size:.9375rem;line-height:1.45}
+
 .fts{display:inline-flex;gap:4px;flex-wrap:wrap}
 .fts .ft{margin:0;font-size:.6875rem;padding:1px 7px}
 .ed+.sech{margin-top:30px}
@@ -1266,10 +1257,99 @@ h1.h2{font-size:1.75rem;line-height:1.18}
 .tflat .si{background:var(--accent)!important}
 .tflat .si svg{stroke:var(--on-accent)!important}
 .tflat .tile{font-weight:600}
-</style></head><body>
-<main id="app"><section id="v-trip" hidden></section><section id="v-day" hidden></section><section id="v-map" hidden></section><section id="v-list"></section><section id="v-tips" hidden></section><section id="v-stay" hidden></section><section id="v-more" hidden></section><section id="v-settings" hidden></section><section id="v-pack" hidden></section></main>
+</style><link rel="stylesheet" href="guide.css"><script src="media.js"></script></head><body>
+<main id="app"><section id="v-explore" hidden></section><section id="v-food" hidden></section><section id="v-tools" hidden></section><section id="v-trip" hidden></section><section id="v-day" hidden></section><section id="v-map" hidden></section><section id="v-list"></section><section id="v-tips" hidden></section><section id="v-stay" hidden></section><section id="v-more" hidden></section><section id="v-settings" hidden></section><section id="v-pack" hidden></section></main>
 <div id="detail" class="page" hidden></div>
-<nav class="tabbar" aria-label="Main"><div class="in"><button data-act="tab" data-s="list" aria-label="Itinerary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="m9 14.8 2.1 2.1 4-4.2"/></svg><span class="nd" id="nd-list" hidden></span><span class="badge" id="tabbadge" hidden></span><span class="tl">Itinerary</span></button><button data-act="tab" data-s="trip" aria-label="Day ideas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.2 5-5 2.2 2.2-5z"/></svg><span class="nd" id="nd-trip" hidden></span><span class="tl">Day ideas</span></button><button data-act="tab" data-s="map" aria-label="Map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/></svg><span class="nd" id="nd-map" hidden></span><span class="tl">Map</span></button><button data-act="tab" data-s="tips" aria-label="Tips"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span class="nd" id="nd-tips" hidden></span><span class="tl">Tips</span></button><button data-act="tab" data-s="settings" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 14.5a1.5 1.5 0 0 0 .3 1.7l.1.1a1.8 1.8 0 1 1-2.6 2.6l-.1-.1a1.5 1.5 0 0 0-1.7-.3 1.5 1.5 0 0 0-.9 1.4v.2a1.8 1.8 0 1 1-3.6 0v-.1a1.5 1.5 0 0 0-1-1.4 1.5 1.5 0 0 0-1.7.3l-.1.1a1.8 1.8 0 1 1-2.6-2.6l.1-.1a1.5 1.5 0 0 0 .3-1.7 1.5 1.5 0 0 0-1.4-.9h-.2a1.8 1.8 0 1 1 0-3.6h.1a1.5 1.5 0 0 0 1.4-1 1.5 1.5 0 0 0-.3-1.7l-.1-.1a1.8 1.8 0 1 1 2.6-2.6l.1.1a1.5 1.5 0 0 0 1.7.3h0a1.5 1.5 0 0 0 .9-1.4v-.2a1.8 1.8 0 1 1 3.6 0v.1a1.5 1.5 0 0 0 .9 1.4 1.5 1.5 0 0 0 1.7-.3l.1-.1a1.8 1.8 0 1 1 2.6 2.6l-.1.1a1.5 1.5 0 0 0-.3 1.7v0a1.5 1.5 0 0 0 1.4.9h.2a1.8 1.8 0 1 1 0 3.6h-.1a1.5 1.5 0 0 0-1.4.9z"/></svg><span class="nd" id="nd-settings" hidden></span><span class="tl">Settings</span></button></div></nav>
+<nav class="tabbar" aria-label="Main"><div class="in"><button data-act="tab" data-s="plan" aria-label="Plan"><svg
+  class="lucide lucide-calendar-days"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" />
+  <path d="M8 14h.01" />
+  <path d="M12 14h.01" />
+  <path d="M16 14h.01" />
+  <path d="M8 18h.01" />
+  <path d="M12 18h.01" />
+  <path d="M16 18h.01" />
+</svg>
+<span class="tl">Plan</span></button><button data-act="tab" data-s="map" aria-label="Map"><svg
+  class="lucide lucide-map"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" />
+  <path d="M15 5.764v15" />
+  <path d="M9 3.236v15" />
+</svg>
+<span class="tl">Map</span></button><button data-act="tab" data-s="explore" aria-label="Explore"><svg
+  class="lucide lucide-compass"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
+  <circle cx="12" cy="12" r="10" />
+</svg>
+<span class="tl">Explore</span></button><button data-act="tab" data-s="food" aria-label="Food"><svg
+  class="lucide lucide-utensils"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+  <path d="M7 2v20" />
+  <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+</svg>
+<span class="tl">Food</span></button><button data-act="tab" data-s="tools" aria-label="More"><svg
+  class="lucide lucide-list"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12h.01" />
+  <path d="M3 18h.01" />
+  <path d="M3 6h.01" />
+  <path d="M8 12h13" />
+  <path d="M8 18h13" />
+  <path d="M8 6h13" />
+</svg>
+<span class="tl">More</span></button></div></nav><span id="tabbadge" hidden style="display:none"></span><dialog id="g-dialog"></dialog>
 <div class="toast" id="toast" hidden></div>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -1380,7 +1460,7 @@ var DAYS=[
     stops:[
       S("p5","Plaça Cartoixa and Valldemossa lanes",39.7102,2.6220,"see","10:45","Free outside","m","Start by the former Charterhouse, then explore the lanes as they rise from the square.","Look for painted tiles and flower pots on the walls.",{tm:"1–1.5 h",tx:"Plan around the exterior. Check directly with the venue for holiday interior hours.",cy:"Valldemossa",i:["Plaça Cartoixa","Charterhouse exterior","Stone lanes"]}),
       S("p6","Jardins Rei Joan Carles and village views",39.7107,2.6218,"view","12:00","Free outdoors","g","A quiet pause by the Charterhouse and a view of the hills from the village edge.","Find paths lined with clipped hedges.",{tm:"30–45 min",cy:"Valldemossa",tp:"Skip exposed viewpoints if visibility is poor."}),
-      S("p7","Valldemossa café stop",39.7106,2.6226,"eat","12:45","Pay as ordered","m","Try coca de patata with hot chocolate or coffee. Pick an open café around the square.","Try the local bun and describe how it tastes.",{tm:"45–75 min",cy:"Valldemossa",tx:"Holiday café hours vary.",i:["Coca de patata","Hot chocolate or coffee","Lunch before the return bus"]})
+      S("p7","Valldemossa lunch stop",39.7106,2.6226,"eat","12:45","Pay as ordered","m","Try pa amb oli with ham at Sa Foganya on Via Blanquerna. Confirm the topping and holiday opening first.","Find the return bus stop after lunch.",{tm:"45–75 min",cy:"Valldemossa",tx:"Holiday café hours vary.",i:["Pa amb oli with ham","Allow time for the return bus"]})
     ]
   },
   {
@@ -1561,6 +1641,42 @@ var EXTRA_PLACES={
   ]
 };
 
+// Extra stops are suggestions. Keep the existing selection when the guide upgrades.
+const morePlaces = [
+  ["d1","p-baths","Banys Àrabs",39.5671,2.6511,"Courtyard","Paid entry","25 min","A small domed bathhouse and garden near the cathedral. Check Christmas opening before making the detour."],
+  ["d1","p-forteza","Can Forteza Rey",39.571,2.6507,"Architecture","Free outside","10 min","Look for the broken-tile mosaics and carved balconies beside Plaça Major.","https://visitpalma.com/en/dir/can-forteza-rey-palmas-modernist-jewel/"],
+  ["d1","p-eulalia","Plaça de Santa Eulàlia",39.5693,2.651,"Square","Free outside","15 min","Walk around the church façade on the way from Plaça Major to the cathedral.","https://visitpalma.com/en/dir/iglesia-de-santa-eulalia-saint-eualalia-parish-church/"],
+  ["d1","p-cort","Plaça de Cort",39.5696,2.6502,"Square","Free","10 min","Find the old olive tree outside Palma’s town hall."],
+  ["d2","p-bellver","Castell de Bellver",39.56375,2.61934,"Castle","Paid entry","1–2 h","Choose this for views across Palma Bay. The hilltop castle needs a separate trip from the centre. Check holiday hours first.","https://visitpalma.com/es/dir/castillo-de-bellver/"],
+  ["d2","p-miro","Fundació Miró Mallorca",39.5554,2.6098,"Museum","Paid entry","1–2 h","Visit Joan Miró’s studios in Cala Major as an alternative to the village trip. Check holiday closures.","https://miromallorca.com/en/"],
+  ["d2","p-cala","Cala Major",39.5524,2.6056,"Beach","Free","45 min","A small sandy bay west of Palma. Pair it with the Miró studios on a dry afternoon.","https://turismopalma.com/en/place/cala-major/"],
+  ["d2","p-sanc","Palau del Rei Sanç",39.7095,2.6222,"History","Check admission","30 min","See the former royal palace in the Valldemossa Charterhouse complex. Confirm access before the return bus.","https://www.visitvalldemossa.es/en/culture-and-heritage/"],
+  ["d2","p-chopin","Chopin and George Sand Museum",39.7093,2.6217,"Museum","Paid entry","30 min","Visit the rooms associated with Chopin and George Sand. Check the separate museum ticket and holiday hours.","https://www.visitvalldemossa.es/en/culture-and-heritage/"],
+  ["d3","v-monforte","Jardins de Monforte",39.4761,-0.3657,"Garden","Free","35 min","A quiet detour through clipped hedges, fountains and sculptures east of the old town."],
+  ["d3","v-ceramics","Museo Nacional de Cerámica",39.4724,-0.3745,"Museum","Free outside","15–60 min","Look for the carved alabaster doorway of the Palacio del Marqués de Dos Aguas. Allow longer for the collection."],
+  ["d3","v-arts","Museu de Belles Arts",39.4796,-0.3706,"Museum","Free entry","1 h","Cross the river gardens for paintings by Sorolla and other Spanish artists.","https://museobellasartesvalencia.gva.es/"],
+  ["d3","v-generalitat","Palau de la Generalitat",39.4767,-0.3762,"Architecture","Free outside","10 min","See the stone towers by Plaça de la Mare de Déu on the way to El Carmen."],
+  ["d3","v-ivam","IVAM",39.4797,-0.3831,"Museum","Check admission","1–2 h","Explore modern art at the western edge of El Carmen. Check the exhibition calendar before visiting.","https://ivam.es/en/"],
+  ["d4","v-bio","Bioparc Valencia",39.478,-0.407,"Wildlife","Paid entry","3–4 h","A half-day alternative to the aquarium at the opposite end of the Turia park.","https://bioparcvalencia.es/"],
+  ["d4","v-beach","Platja de la Malva-rosa",39.4794,-0.3234,"Beach","Free","1–2 h","Swap an indoor visit for a long promenade walk east of the city centre."],
+  ["d4","v-gulliver","Parc Gulliver",39.4625,-0.3594,"Park","Free","40 min","A giant playground in the Turia gardens, on the way to the science complex. Check weather closures."],
+  ["d4","v-turia","Pont de la Mar",39.469,-0.362,"Walk","Free","20 min","Cross the old stone bridge and descend into the gardens for a walk south."],
+  ["d5","a-carbonell","Casa Carbonell",38.3441,-0.4804,"Architecture","Free outside","10 min","Look up at the domes at the eastern end of the Explanada, close to the marina."],
+  ["d5","a-gomiz","Paseo de Gómiz",38.346,-0.4756,"Walk","Free","25 min","Continue along the palm-lined promenade beside Postiguet beach.","https://alicanteturismo.com/en/jardines/paseo-de-gomiz/"],
+  ["d5","a-faz","Plaça de la Santíssima Faç",38.3456,-0.4812,"Square","Free","15 min","Take the passage behind the town hall to a small square with café terraces."],
+  ["d6","a-nicolas","Concatedral de San Nicolás",38.3457,-0.4826,"Architecture","Free outside","20 min","Look for the blue dome above the narrow lanes of the old town.","https://alicanteturismo.com/en/monumentos/co-cathedral-of-san-nicolas/"],
+  ["d6","a-water","Museo de Aguas de Alicante",38.3473,-0.48,"Museum","Check admission","40 min","Explore how the city stored water in the Garrigós wells below the castle.","https://alicanteturismo.com/en/museos/alicante-water-museum/"],
+  ["d6","a-fernando","Castillo de San Fernando",38.3512,-0.4923,"Viewpoint","Free outside","45 min","Walk up Monte Tossal for views back toward Santa Bárbara. Allow time for the climb."],
+  ["d6","a-ocean","The Ocean Race Museum",38.339,-0.4784,"Museum","Check admission","1 h","Head out along the marina for exhibits about sailing around the world. Check the winter timetable.","https://alicanteturismo.com/en/museos/the-ocean-race-museum/"],
+  ["d7","a-elche","Portal de Elche",38.3446,-0.4835,"Square","Free","10 min","A short stop under the ficus trees on the way to the waterfront. Allow for New Year’s Eve crowds."],
+  ["d7","a-teatro","Teatro Principal",38.3464,-0.4859,"Architecture","Free outside","10 min","See the columned entrance just south of the market before picking up your bags."]
+];
+for (const [day,id,name,lat,lng,category,cost,time,description,url] of morePlaces) {
+  const town = day === "d2" && lat > 39.68 ? "Valldemossa" : undefined;
+  EXTRA_PLACES[day].push(X(id,name,lat,lng,"see",category,cost,"o",description,"",{tm:time,url,cy:town}));
+}
+
+
 DAYS.forEach(function(day){
   day.extras=(day.extras||[]).concat(EXTRA_PLACES[day.id]||[]);
   day.hc=day.grp;
@@ -1732,24 +1848,24 @@ function applyAll(){
   var t=store.theme;if(t!=="dark"&&t!=="auto")t="light";
   var res=t==="auto"?(mq&&mq.matches?"dark":"light"):t;
   document.documentElement.setAttribute("data-theme",res);
-  var a=store.accent;if(!THEMES.some(function(x){return x[0]===a}))a="green";
+  var a=store.accent;if(!THEMES.some(function(x){return x[0]===a}))a="blue";
   document.documentElement.setAttribute("data-accent",a);
   var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",res==="dark"?"#000000":"#f2f2f7")}
 if(mq&&mq.addEventListener)mq.addEventListener("change",function(){if(store.theme==="auto")applyAll()});
 applyAll();
 
 /* ---------- weather ---------- */
-var WX=null,WX_URL="https://api.open-meteo.com/v1/forecast?latitude=39.5694,39.4699,38.3452&longitude=2.6502,-0.3763,-0.4815&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset&timezone=Europe%2FMadrid&forecast_days=16";
-function okWx(j){return Array.isArray(j)&&j.length===3&&j[0]&&j[0].daily}
-function loadWx(){var c=null;try{c=JSON.parse(localStorage.getItem("spain26wx")||"null")}catch(e){}if(c&&c.t&&Date.now()-c.t<3*3600*1000&&okWx(c.j))WX=c.j;
-  try{fetch(WX_URL).then(function(r){return r.json()}).then(function(j){if(okWx(j)){WX=j;try{localStorage.setItem("spain26wx",JSON.stringify({t:Date.now(),j:j}))}catch(e){}if(view==="day")render()}}).catch(function(){})}catch(e){}}
+var WX=null,WX_URL="https://api.open-meteo.com/v1/forecast?latitude=39.5694,39.4699,38.3452,39.71&longitude=2.6502,-0.3763,-0.4815,2.622&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunset&timezone=Europe%2FMadrid&forecast_days=16";
+function okWx(j){return Array.isArray(j)&&j.length===4&&j.every(o=>o?.daily?.time?.length)}
+function loadWx(){var c=null;try{c=JSON.parse(localStorage.getItem("spain26wx")||"null")}catch(e){}if(c&&c.t&&Date.now()-c.t<24*3600*1000&&okWx(c.j)){WX=c.j;if(view==="day")render(true)}
+  try{fetch(WX_URL).then(function(r){return r.json()}).then(function(j){if(okWx(j)){WX=j;try{localStorage.setItem("spain26wx",JSON.stringify({t:Date.now(),j:j}))}catch(e){}if(view==="day")render(true)}}).catch(function(){})}catch(e){}}
 function wxIcon(c){return c===0?IC.sun:c<=3?IC.cloud:c<=48?IC.cloud:c<=67?IC.rain:c<=77?IC.snow:IC.rain}
-function wxDay(k,wi){if(!WX)return null;var o=WX[wi||0];if(!o||!o.daily)return null;var i=o.daily.time.indexOf(k);if(i<0)return null;var d=o.daily;return{code:d.weather_code[i],hi:Math.round(d.temperature_2m_max[i]),lo:Math.round(d.temperature_2m_min[i]),pp:d.precipitation_probability_max[i],sun:(d.sunset[i]||"").slice(11,16)}}
+function wxDay(k,wi){if(!WX)return null;var o=WX[wi||0];if(!o||!o.daily)return null;var i=o.daily.time.indexOf(k);if(i<0)return null;var d=o.daily;if(d.temperature_2m_max?.[i]==null||d.temperature_2m_min?.[i]==null)return null;return{code:d.weather_code[i],hi:Math.round(d.temperature_2m_max[i]),lo:Math.round(d.temperature_2m_min[i]),pp:d.precipitation_probability_max[i],sun:(d.sunset[i]||"").slice(11,16)}}
 
 var deferredInstall=null,instHelp=false;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;if(view==="tips"||view==="settings")render(true)});window.addEventListener("appinstalled",function(){deferredInstall=null;if(view==="tips"||view==="settings")render(true)});
 /* ---------- state ---------- */
 var view="list",cur=0,mapSg="all",mapDay="all",selId=null,hotelEdit=null,detailId=null;
-var VIEWS=["trip","day","map","list","tips","stay","more","settings","pack"];
+var VIEWS=["explore","food","tools","trip","day","map","list","tips","stay","more","settings","pack"];
 var NAVS=[],SCR={},lastH=null,listEdit=false;
 
 /* ---------- views ---------- */
@@ -1772,11 +1888,8 @@ function vTrip(){
 
 function vDay(){
   var D=ITIN[cur];if(!D){cur=0;D=ITIN[0]}
-  var th=D.th,g=D.b,ds=ITIN.filter(function(x){return x.sg===D.sg}),w=wxDay(D.date,WXI[g]),s=stay(),col=SC(g);
-  var h=navBar("trip",'<span class="navr"><button class="nb" data-act="day" data-i="'+(cur-1)+'" aria-label="Previous day"'+(cur===0?' disabled':'')+'>'+ic(IC.back)+'</button><button class="nb" data-act="day" data-i="'+(cur+1)+'" aria-label="Next day"'+(cur>=ITIN.length-1?' disabled':'')+'>'+ic(IC.fwd)+'</button></span>');
-  h+='<div class="head"><div class="eyebrow">Day '+(cur+1)+' · '+D.dow+' '+D.dm+' · '+esc(SN(g))+'</div><h1 class="h2">'+esc(D.title)+'</h1></div>';
-  h+='<div class="segwrap"><div class="cap">Days in '+esc(SN(g))+'</div><div class="seg">'+ds.map(function(x){return '<button data-act="day" data-i="'+x.i+'" aria-pressed="'+(x.i===cur)+'">'+(x.i+1)+'<small>'+x.dow+'</small></button>'}).join("")+'</div></div>';
-  h+='<p class="lede">'+esc(th.lede)+'</p>';
+  var th=D.th,g=D.b,ds=ITIN.filter(function(x){return x.sg===D.sg}),w=wxDay(D.date,D.th.id==="d2"?3:WXI[g]),s=stay(),col=SC(g);
+  var h=planner(D)+dayHeader(D);
   h+='<div class="sech"><span>At a glance</span></div><div class="group kv">';
   h+='<div class="row"><span class="k">Travel</span><span class="v">'+esc(D.trans)+'</span></div>';
   h+='<div class="row"><span class="k">Start</span><span class="v">'+esc(D.start)+'</span></div>';
@@ -1786,7 +1899,7 @@ function vDay(){
   if(CKEYS.indexOf(g)>-1)h+=hotelRow({hc:g,startPt:th.startPt});
   h+='</div>';
   var transport=transitRows(D);
-  if(transport)h+='<div class="sech"><span>Public transport</span></div>'+transport;
+  h+='<div id="transport" class="sech"><span>Public transport</span></div>'+(transport||'<p class="foot">'+esc(D.trans)+'</p>');
   var eo=evOnDay(D);if(eo.length)h+='<div class="callout"><b>Happening today</b>'+eo.map(function(e){return esc(e.t)+(e.f?' (free)':'')}).join(' · ')+' <button class="lnk" data-act="more-open">See events</button></div>';
   if(th.wrule&&D.kind!=="move")h+='<div class="callout w"><b>Weather rule</b>'+esc(th.wrule)+'</div>';
   var n=listCount({stops:D.pl,extras:D.exo});
@@ -1848,7 +1961,7 @@ function vList(){
 function listGroups(){
   var g=ITIN.map(function(D){return{D:D,items:[]}}),un=[];
   var byDate={};ITIN.forEach(function(D){byDate[D.date]=D.i});ALL.filter(inList).forEach(function(s){var ld=store.ld&&store.ld[s.id],i=(ld&&byDate[ld]!=null)?byDate[ld]:ITD[s.id];if(i!=null&&g[i])g[i].items.push(s);else un.push(s)});
-  g.forEach(function(x){x.items.sort(function(p,q){return x.D.all.indexOf(p.id)-x.D.all.indexOf(q.id)})});
+  g.forEach(function(x){x.items.sort(function(p,q){return x.D.all.indexOf(p.id)-x.D.all.indexOf(q.id)});sortedStops(x)});
   return{days:g.filter(function(x){return x.items.length}),un:un}}
 function vTips(){
   if(tipSec==="Rent a Car")return vCarRental();
@@ -1880,7 +1993,7 @@ function vTips(){
   sec("Restaurants: the unwritten rules",ul([
     "Reserve Christmas Day lunch in Palma and ask whether there is a set menu.",
     "Make paella a lunch stop in Valencia. Ask about serving sizes and whether the restaurant needs advance notice.",
-    "Ask about stock, lard and toppings if avoiding pork or meat."
+    "For meat dishes, ask whether the kitchen uses fish or shellfish stock."
   ]));
   sec("Cash and cards",ul(["Carry a bank card plus a small amount of cash for stalls and cafés.","Check ticket and card-payment options with each transport operator."]));
   sec("Opening times, water and toilets",ul([
@@ -1961,7 +2074,7 @@ function flag(){
   return '<svg class="flag" viewBox="0 0 18 12" role="img" aria-label="Spain"><rect width="18" height="12" fill="#aa151b"/><rect y="3" width="18" height="6" fill="#f1bf00"/></svg>';
 }
 function dayFlags(){return flag()}
-var GM={p3:"Parc de la Mar, Palma",p5:"Plaça Cartoixa, Valldemossa",p7:"Plaça Cartoixa, Valldemossa",a7:"Passeig de Federico Soto, Alicante"};
+var GM={p3:"Parc de la Mar, Palma",p5:"Plaça Cartoixa, Valldemossa",p7:"Sa Foganya, Via Blanquerna 5, Valldemossa",a7:"Passeig de Federico Soto, Alicante"};
 var URLS={p2:SRC.cathedral,p3:SRC.palmaMarket,p5:SRC.cartuja,p6:SRC.cartuja,v3:SRC.valEvents,v4:SRC.valMarket,v5:SRC.silk,
   v6:SRC.turia,v7:SRC.aquarium,a1:SRC.aliWalk,a3:SRC.aliWalk,a4:SRC.aliEvents,a5:SRC.castle,a6:SRC.aliWalk,
   a7:SRC.aliEvents,a8:SRC.aliWalk,a9:SRC.aliEvents};
@@ -1970,64 +2083,165 @@ function mapStays(){var out=[];ITIN.forEach(function(D){var o=out[D.sg];if(!o){o
 function mapDays(){return mapSg==="all"?ITIN:ITIN.filter(function(D){return D.sg===mapSg})}
 function mapScope(){var ids={};mapDays().forEach(function(D){D.all.forEach(function(id){ids[id]=1})});if(mapSg==="all")ALL.forEach(function(s){if(inList(s))ids[s.id]=1});return ALL.filter(function(s){return ids[s.id]})}
 function mapFix(){var st=mapStays();if(mapSg!=="all"&&!st[mapSg])mapSg="all";if(mapDay!=="all"&&(!ITIN[mapDay]||(mapSg!=="all"&&ITIN[mapDay].sg!==mapSg)))mapDay="all"}
-function shortN(c){return SN(c).replace(/\s*\(.*\)/,"").split(" and ")[0]}
-function mChips(){var st=mapStays(),seen={};
-  return'<button data-act="mapcity" data-c="all" aria-pressed="'+(mapSg==="all")+'">Whole trip</button>'+st.map(function(x){seen[x.c]=(seen[x.c]||0)+1;return'<button data-act="mapcity" data-c="'+x.g+'" aria-pressed="'+(x.g===mapSg)+'">'+esc(shortN(x.c))+(seen[x.c]>1?' (again)':'')+'</button>'}).join("")}
+
+
 function mDays(){
-  return'<button class="mall" data-act="mapday" data-d="all" aria-pressed="'+(mapDay==="all")+'" aria-label="All days">All</button>'+ITIN.map(function(D){var inC=mapSg==="all"||D.sg===mapSg;return'<button class="'+(inC?"in":"out")+'" data-act="mapday" data-d="'+D.i+'" aria-pressed="'+(mapDay===D.i)+'" aria-label="Day '+(D.i+1)+', '+D.dow+' '+D.dm+', '+esc(SN(D.b))+'"><b>'+(D.i+1)+'</b><small>'+D.dow+'</small></button>'}).join("")}
+  return'<button class="mall" data-act="mapday" data-d="all" aria-pressed="'+(mapDay==="all")+'" aria-label="All days">All</button>'+ITIN.map(function(D){var inC=mapSg==="all"||D.sg===mapSg;return'<button class="'+(inC?"in":"out")+'" data-act="mapday" data-d="'+D.i+'" aria-pressed="'+(mapDay===D.i)+'" aria-label="Day '+(D.i+1)+', '+D.dow+' '+D.dm+', '+esc(SN(D.b))+'"><b>' +Number(D.date.slice(-2))+'</b><small>'+D.dow+'</small></button>'}).join("")}
+let tracking=null,position=null;
+function endTracking(){
+  if(tracking!==null)navigator.geolocation.clearWatch(tracking);
+  tracking=null;
+  position=null;
+  if($("locbtn"))$("locbtn").setAttribute("aria-pressed","false");
+  meLayer?.clearLayers();
+}
+function locate(){
+  if(tracking!==null){endTracking();toast("Location tracking off");return}
+  if(!navigator.geolocation){toast("Location is unavailable");return}
+  $("locbtn").setAttribute("aria-pressed","true");
+  toast("Finding you…");
+  tracking=navigator.geolocation.watchPosition(result=>{
+    if(tracking===null || !map)return;
+    const first=!position;
+    position=[result.coords.latitude,result.coords.longitude];
+    meLayer.clearLayers();
+    L.circleMarker(position,{radius:9,color:"white",weight:3,fillColor:"#1461e1",fillOpacity:1}).addTo(meLayer);
+    if(first)map.setView(position,15);
+  },()=>{endTracking();toast("Location unavailable. Check your location permission.")},
+  {enableHighAccuracy:true,maximumAge:15000,timeout:20000});
+}
+window.addEventListener("pagehide",endTracking);
+function mapStops(){
+  return mapDay==="all"?mapScope().filter(inList):dayItems(ITIN[mapDay]);
+}
 function vMapHtml(){
   mapFix();
-  var h='<div class="mtop"><h1 class="h2">Map</h1><div class="chips" id="mchips" role="group" aria-label="Choose a city">'+mChips()+'</div></div>';
-  h+=newBanner('map');
-  h+='<div class="mframe"><div id="map"></div><div class="mctl"><button data-act="zin" aria-label="Zoom in">+</button><button data-act="zout" aria-label="Zoom out">−</button><button data-act="locate" id="locbtn" aria-label="Show my location"'+(store.me&&store.meOn!==false?' aria-pressed="true"':'')+'>'+ic(IC.loc)+'</button></div><div class="sheet" id="sheet" hidden></div></div>';
-  h+='<div class="mdays" id="mdays" role="group" aria-label="Choose a day">'+mDays()+'</div>';
-  h+='<div class="mleg"><span><i class="l1"></i>Saved</span><span><i class="l2"></i>Idea</span><span><i class="l3"></i>Where you sleep</span></div>';
-  return h}
-function mapUpdate(fit){var c=$("mchips"),d=$("mdays");if(c)c.innerHTML=mChips();if(d){d.innerHTML=mDays();var on=d.querySelector('[aria-pressed="true"]:not(.mall)')||d.querySelector("button.in");if(on&&on.scrollIntoView)try{on.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}}var sh=$("sheet");if(sh&&!sh.hidden){sh.hidden=true;sh.innerHTML=""}selId=null;drawMap(fit!==false)}
+  return `<div class="mframe"><div id="map"></div>
+    <div class="map-bar"><select id="scope" aria-label="Map area">
+      <option value="all">Whole trip</option>
+      ${mapStays().map(x=>'<option value="'+x.g+'">'+esc(SN(x.c))+' · '+x.days[0].dm+'</option>').join("")}
+    </select><button data-act="category-map" class="g-icon" aria-label="Find nearby places">${glyph("search")}</button></div>
+    <div class="mctl"><button data-act="zin" aria-label="Zoom in">+</button><button data-act="zout" aria-label="Zoom out">−</button>
+    <button data-act="locate" id="locbtn" aria-label="Toggle live location" aria-pressed="false">${glyph("focus")}</button></div>
+    </div><div class="sheet guide" id="sheet" hidden></div>
+    <div class="mdays" id="mdays" role="group" aria-label="Choose a day">${mDays()}</div>`;
+}
+document.addEventListener("change",e=>{
+  if(e.target.id!=="scope")return;
+  mapSg=e.target.value==="all"?"all":Number(e.target.value);
+  mapDay="all";mapUpdate(true);
+});
+function mapUpdate(fit){
+  $("scope").value=String(mapSg);
+  $("mdays").innerHTML=mDays();
+  $("mdays").querySelector('[aria-pressed="true"]')?.scrollIntoView({block:"nearest",inline:"center"});
+  selId=null;
+  const initial=mapDay!=="all" && mapStops().find(p=>!store.done[p.id]);
+  if(initial)showCard(initial);
+  else $("sheet").hidden=true;
+  map.invalidateSize();
+  drawMap(fit);
+}
 function initMap(){
-  if(map||typeof L==="undefined")return;
-  map=L.map("map",{zoomControl:false,attributionControl:true,zoomSnap:.5,tap:true}).setView([48.14,11.57],13);
+  map=L.map("map",{zoomControl:false,zoomSnap:.25}).setView([39.47,-.37],13);
   map.attributionControl.setPrefix(false);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
-  layer=L.layerGroup().addTo(map);meLayer=L.layerGroup().addTo(map);
-  map.on("click",function(){closeSheet()})}
-function pinMain(s){if(mapDay!=="all"&&ITIN[mapDay])return(ITIN[mapDay].pos[s.id]||0)>0;return s.idx>=0}
-function pinLab(s){if(mapDay!=="all"&&ITIN[mapDay])return String(ITIN[mapDay].pos[s.id]||"");var i=ITD[s.id];return s.idx>=0?((i!=null?i+1:s.day+1)+"."+(s.idx+1)):""}
-function pinIcon(s,dim,sel){
-  var mn=pinMain(s),lab=pinLab(s);
-  var cls="pin"+(mn?"":" sm")+(inList(s)?" in":"")+(dim?" dim":"")+(sel?" sel":"");
-  var sz=mn?30:20;
-  return L.divIcon({className:"pinw",html:'<div class="'+cls+'">'+lab+'</div>',iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]})}
+  const tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  const pane=map.createPane("centres");
+  pane.style.zIndex=250;
+  pane.style.pointerEvents="none";
+  for(const [bounds,url] of offlineCentres)L.imageOverlay(url,bounds,{pane:"centres",interactive:false}).addTo(map);
+  map.attributionControl.addAttribution('<a href="https://openfreemap.org/">OpenFreeMap</a> · OpenMapTiles');
+  function setBase(){
+    pane.style.display=navigator.onLine && map.getZoom()>16?"none":"";
+  }
+  tiles.on("tileerror",()=>{pane.style.display=""});
+  map.on("zoomend",setBase);
+  map.on("zoomend",()=>drawMap(false));
+  layer=L.layerGroup().addTo(map);
+  meLayer=L.layerGroup().addTo(map);
+  map.on("click",closeSheet);
+}
 function drawMap(fit){
-  if(!map)return;layer.clearLayers();meLayer.clearLayers();var pts=[];
-  var inScope={};mapScope().forEach(function(s){inScope[s.id]=1});
-  ALL.forEach(function(s){
-    if(!inScope[s.id]){if(mapSg==="all")return;var fm=L.marker([s.lat,s.lng],{icon:L.divIcon({className:"pinw",html:'<div class="pin far"></div>',iconSize:[10,10],iconAnchor:[5,5]}),keyboard:false,title:s.n,zIndexOffset:-100});fm.on("click",function(e){if(e&&e.originalEvent)L.DomEvent.stopPropagation(e);openSheet(s.id)});fm.addTo(layer);return}
-    var dim=mapDay!=="all"&&!(ITIN[mapDay]&&ITIN[mapDay].has[s.id]),sel=selId===s.id;if(!dim)pts.push([s.lat,s.lng]);
-    var m=L.marker([s.lat,s.lng],{icon:pinIcon(s,dim,sel),zIndexOffset:sel?1000:(dim?0:(s.idx>=0?200:100)),keyboard:false,title:s.n});
-    m.on("click",function(e){if(e&&e.originalEvent)L.DomEvent.stopPropagation(e);openSheet(s.id)});m.addTo(layer)});
-  var all=mapStays(),lab={},on={};all.forEach(function(x){(lab[x.c]=lab[x.c]||[]).push(x.g+1);if(mapSg==="all"||x.g===mapSg)on[x.c]=1});
-  var rp=all.map(function(x){return[HUB[x.c].lat,HUB[x.c].lng]});
-  if(rp.length>1)L.polyline(rp,{color:mapSg==="all"?(getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#1b7f3f"):"#8e8e93",weight:mapSg==="all"?3:2,dashArray:"6 6",opacity:mapSg==="all"?.8:.5,interactive:false}).addTo(layer);
-  Object.keys(lab).forEach(function(c){var t=lab[c].join("/"),w=t.length>1?40:28;if(on[c])pts.push([HUB[c].lat,HUB[c].lng]);L.marker([HUB[c].lat,HUB[c].lng],{icon:L.divIcon({className:"pinw",html:'<div class="spin'+(on[c]?'':' off')+'">'+t+'</div>',iconSize:[w,28],iconAnchor:[w/2,14]}),zIndexOffset:on[c]?600:50,title:"You sleep here: "+SN(c)}).addTo(layer)});
-  Object.keys(store.hotels).forEach(function(k){var h=store.hotels[k];if(h&&on[k]&&typeof h.lat==="number"){L.marker([h.lat,h.lng],{icon:L.divIcon({className:"pinw",html:'<div class="hpin">H</div>',iconSize:[28,28],iconAnchor:[14,14]}),zIndexOffset:500,title:"Hotel"}).addTo(layer)}});
-  if(store.me&&store.meOn!==false)L.marker([store.me.lat,store.me.lng],{icon:L.divIcon({className:"pinw",html:'<div class="medot"></div>',iconSize:[20,20],iconAnchor:[10,10]}),interactive:false,zIndexOffset:2000}).addTo(meLayer);
-  if(fit&&pts.length)map.fitBounds(L.latLngBounds(pts),{padding:[36,36],maxZoom:15,animate:false})}
+  if(!map)return;
+  const route=mapStops(),day=ITIN[mapDay];
+  const places=day?ALL.filter(p=>day.has[p.id]||route.includes(p)):mapScope();
+  const visible=day && route.length?route:places;
+  if(fit && visible.length)map.fitBounds(visible.map(p=>[p.lat,p.lng]),{paddingTopLeft:[54,85],paddingBottomRight:[60,48],maxZoom:16,animate:false});
+  layer.clearLayers();
+  if(day && route.length>1){
+    const points=route.map(p=>[p.lat,p.lng]);
+    L.polyline(points,{color:"white",weight:7,interactive:false}).addTo(layer);
+    L.polyline(points,{color:"#006956",weight:4,dashArray:"4 7",interactive:false}).addTo(layer);
+  }
+  const occupied=[];
+  const labels={a1:"Explanada",a2:"Marina",a3:"Postiguet",p1:"Plaça Major",p2:"La Seu",v2:"Serranos",a5:"Santa Bárbara"};
+  for(const p of places.slice().sort((a,b)=>Number(inList(b))-Number(inList(a)))){
+    const number=route.indexOf(p)+1,selected=p.id===selId;
+    const pin=L.divIcon({className:"pinw",html:'<div class="g-pin '+(number?"stage ":"")+(selected?"active":"")+'">'+(number||glyph("map-pin"))+'</div>',iconSize:[32,32]});
+    const point=map.latLngToLayerPoint([p.lat,p.lng]);
+    let display=point;
+    if(day){
+      for(let j=0;j<36 && occupied.some(q=>q.distanceTo(display)<34);j++){
+        const radius=36*(1+Math.floor(j/12));
+        display=point.add([radius*Math.cos(j*Math.PI/6),radius*Math.sin(j*Math.PI/6)]);
+      }
+      occupied.push(display);
+      if(display!==point)L.polyline([[p.lat,p.lng],map.layerPointToLatLng(display)],{weight:1.5,color:"#006956",interactive:false}).addTo(layer);
+    }
+    const marker=L.marker(map.layerPointToLatLng(display),{icon:pin,title:p.n,alt:p.n,zIndexOffset:selected?1500:number?500:0})
+      .addTo(layer).on("click",()=>openSheet(p.id));
+    if(day && number && labels[p.id])marker.bindTooltip(labels[p.id],{className:"g-pin-label",direction:"bottom",offset:[0,18],permanent:true,opacity:1});
+  }
+  for(const [key,h] of Object.entries(store.hotels)){
+    if(h && Number.isFinite(h.lat) && Number.isFinite(h.lng) && mapDays().some(d=>d.b===key))
+      L.marker([h.lat,h.lng],{title:"Hotel",icon:L.divIcon({className:"hpin",html:"H",iconSize:[28,28]})}).addTo(layer);
+  }
+}
+function showCard(p){
+  selId=p.id;
+  const stops=mapStops(),idx=stops.indexOf(p);
+  const sheet=$("sheet");
+  sheet.hidden=false;
+  sheet.innerHTML=`<div class="g-line"><button data-act="place" data-id="${p.id}" class="g-place">${thumbnail(p)}
+    <span><small>${idx>=0?"Stop "+(idx+1)+" of "+stops.length:"Idea"}${p.t?" · "+p.t:""}</small>
+    <strong>${esc(shortNames[p.id]||p.n)}</strong><small>${esc([p.f.tm,p.c].filter(Boolean).join(" · "))}</small></span></button>
+    ${toolButton("sheetx","Close","x")}</div>
+    <div class="g-line">${toolButton("map-prev","Previous stop","chevron-left")}${direct(p,"Directions")}${addStop(p)}${toolButton("map-next","Next stop","chevron-right")}</div>`;
+}
 function openSheet(id){
-  selId=id;var s=P[id],box=$("sheet");
-  box.innerHTML='<div class="top"><div class="grow" style="flex:1;min-width:0"><span class="mt" style="margin:0 0 2px;font-weight:600;color:var(--accent)">'+esc(dl(s))+'</span><span class="nm">'+esc(s.n)+'</span><span class="mt">'+(s.x?esc(s.cat):KIND[s.k]+(s.t?" · "+esc(s.t):""))+' · '+esc(s.c)+'</span><div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap">'+tags(s)+'</div></div><button class="x" data-act="sheetx" aria-label="Close">'+ic(IC.close)+'</button></div><p>'+esc(s.why)+'</p><div class="btnrow">'+addBtn(s)+'<button class="btn" data-act="place" data-id="'+s.id+'">Details</button><a class="btn" href="'+mapsPlace(s)+'" target="_blank" rel="noopener">Open in Google Maps</a>'+(URLS[id]?'<a class="btn" href="'+URLS[id]+'" target="_blank" rel="noopener">Website</a>':'')+'</div>';
-  box.hidden=false;drawMap(false);map.panTo([s.lat,s.lng],{animate:true})}
-function closeSheet(){var b=$("sheet");if(b&&!b.hidden){b.hidden=true;b.innerHTML=""}if(selId){selId=null;drawMap(false)}}
+  showCard(P[id]);map.invalidateSize();drawMap(false);
+  map.panInside([P[id].lat,P[id].lng],{paddingTopLeft:[40,95],paddingBottomRight:[60,50]});
+}
+function closeSheet(){
+  if(!map||!$("sheet"))return;
+  $("sheet").hidden=true;selId=null;
+  map.invalidateSize();drawMap(false);
+}
 function mapShow(){
-  $("v-map").innerHTML=vMapHtml();map=null;layer=null;meLayer=null;
-  requestAnimationFrame(function(){initMap();if(!map)return;map.invalidateSize();drawMap(true);var dd=$("mdays"),on=dd&&(dd.querySelector('[aria-pressed="true"]:not(.mall)')||dd.querySelector("button.in"));if(on&&on.scrollIntoView)try{on.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}if(selId&&P[selId]&&mapScope().indexOf(P[selId])>-1)openSheet(selId);else selId=null})}
+  endTracking();
+  if(map){map.remove();map=null}
+  $("v-map").innerHTML=vMapHtml();
+  const selected=selId;
+  initMap();
+  mapUpdate(true);
+  if(selected && P[selected])openSheet(selected);
+}
 
 /* ---------- detail ---------- */
 function fact(l,t){return t?'<div class="fact"><b>'+l+'</b><span>'+esc(t)+'</span></div>':''}
 var dctx=[],dback="Back";
 function ctxFor(id){
   var s=P[id],ids;
-  if(view==="list"){ids=[];DAYS.forEach(function(d){d.stops.concat(d.extras).forEach(function(x){if(inList(x))ids.push(x.id)})});dback="Itinerary"}
+  if(view==="day" || view==="map" && mapDay!=="all"){
+    const day=ITIN[view==="map"?mapDay:cur];
+    const planned=dayItems(day).map(p=>p.id);
+    ids=planned.includes(id)?planned:day.all.filter(key=>!planned.includes(key));
+    dback=view==="map"?"Map":"Day "+(day.i+1);
+  }else if(view==="explore"){
+    ids=Array.from($("g-results").querySelectorAll('[data-act="place"]'),el=>el.dataset.id);
+    ids=Array.from(new Set(ids));
+    dback="Explore";
+  }else if(view==="list"){ids=[];DAYS.forEach(function(d){d.stops.concat(d.extras).forEach(function(x){if(inList(x))ids.push(x.id)})});dback="Itinerary"}
   else if(view==="map"){ids=mapScope().filter(function(x){return mapDay==="all"||(ITIN[mapDay]&&ITIN[mapDay].has[x.id])}).map(function(x){return x.id});dback="Map"}
   else{var DD=ITIN[cur];ids=(view==="day"&&DD)?DD.all.slice():[];dback="Day "+(cur+1)}
   if(ids.indexOf(id)<0){var DI=itinPlace(id);ids=DI?DI.all.slice():[id];dback=DI?"Day "+(DI.i+1):"Back"}
@@ -2037,6 +2251,7 @@ function openDetail(id,nav){
   var on=inList(s),prev=(ci>0&&view==='day'&&!s.x&&P[dctx[ci-1]]&&!P[dctx[ci-1]].x&&walkKm(P[dctx[ci-1]],s)<30)?P[dctx[ci-1]]:null,leg="";
   if(f.lg)leg=f.lg;else if(prev){var k=walkKm(prev,s);leg=(k>1.8?"Public transport":"Walk about "+Math.max(1,Math.round(k/4.3*60))+" min")+" · "+fmtKm(k)+" from the previous stop"}
   var h='<div class="nav"><button class="nb" data-act="detailx">'+ic(IC.back)+esc(dback)+'</button><span class="t">'+(ci>=0?(ci+1)+' of '+dctx.length:esc(KIND[s.k]))+'</span><span style="width:44px"></span></div><div class="body" style="--c:'+cvar(s.city)+'">';
+  h+='<div class="actions">'+heart(s)+direct(s,"Directions")+'</div>'+photo(images[s.id],"g-detail");
   h+='<div class="group"><div class="pbody"><div class="eyebrow">'+esc(dl(s))+'</div><h2 class="dtitle">'+esc(s.n)+'</h2><div class="tglist">'+tags(s)+'</div><p class="sm" style="margin-top:10px">'+(s.x?esc(s.cat):(s.t?"Suggested time "+esc(s.t)+" · ":"")+"")+esc(s.c)+'</p><p>'+esc(s.why)+'</p></div></div>';
   h+='<div class="actions"><button class="btn full '+(on?"line":"solid")+'" data-act="add" data-id="'+s.id+'">'+ic(on?IC.check:IC.plus)+(on?"In your itinerary · Remove":"Add to itinerary")+'</button>'+(on?'<button class="btn full" data-act="done" data-id="'+s.id+'">'+ic(IC.check)+(store.done[s.id]?"Visited · Undo":"Mark as visited")+'</button>':'')+'</div>';
   h+='<div class="sech"><span>Details</span></div><div class="group">';
@@ -2049,40 +2264,57 @@ function openDetail(id,nav){
 function closeDetail(viaPop){var box=$("detail");if(box.hidden)return;box.hidden=true;detailId=null;if(!viaPop&&history.state&&history.state.detail){try{history.back()}catch(e){}}}
 
 /* ---------- render + routing ---------- */
-var TABOF={trip:"trip",day:"trip",stay:"list",more:"tips",map:"map",list:"list",tips:"tips",settings:"settings",pack:"tips"};
+var TABOF={explore:"explore",tools:"tools",food:"food",day:"plan",map:"map",list:"plan"};
 function fixHtml(err){try{console.error(err)}catch(e){}return'<div class="head"><h1>Something went wrong</h1></div><div class="callout w"><b>This page could not open</b>Your saved plan and list are safe. Tap the button to load the newest version of the guide.</div><div class="actions"><button class="btn full solid" data-act="hard-update">Load the newest version</button><button class="btn full" data-act="tab" data-s="list">Back to Itinerary</button></div>'}
 function hardUpdate(){try{dailyBackup(true)}catch(e){}var go2=function(){location.reload()};var p=[];if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("spain26-shell-")===0}).map(function(k){return caches.delete(k)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistration().then(function(r){if(r&&r.scope===new URL("./",location.href).href)return r.unregister()}));Promise.all(p).then(go2,go2);setTimeout(go2,4000)}
 function render(keepScroll){
   var y=window.pageYOffset;buildItin();
   VIEWS.forEach(function(v){var e=$("v-"+v);if(e)e.hidden=(v!==view)});
-  document.querySelectorAll(".tabbar button").forEach(function(b){if(b.getAttribute("data-s")===TABOF[view])b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  document.querySelectorAll(".tabbar button").forEach(function(b){if(b.getAttribute("data-s")===(TABOF[view]||"tools"))b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   var n=totalList(),bd=$("tabbadge");bd.textContent=n;bd.hidden=!n;updNewDots();
+  cur=Math.min(cur,ITIN.length-1);
   if(view==="map"){document.body.style.paddingBottom="0";mapShow();return}
+  if(map){endTracking();map.remove();map=null}
   document.body.style.paddingBottom="";
   var el=$("v-"+view);
-  try{el.innerHTML=formatTemperatures(view==="trip"?vTrip():view==="day"?vDay():view==="list"?vList():view==="stay"?vStay():view==="more"?vMore():view==="settings"?vSettings():view==="pack"?vPack():vTips())}catch(err){el.innerHTML=fixHtml(err)}if(view==="stay")setTimeout(stayMap,0);else if(document.body.style.overflow==="hidden")document.body.style.overflow="";
+  try{el.innerHTML=formatTemperatures(view==="explore"?exploreView():view==="food"?diningView():view==="tools"?otherTools():view==="trip"?vTrip():view==="day"?vDay():view==="list"?vList():view==="stay"?vStay():view==="more"?vMore():view==="settings"?vSettings():view==="pack"?vPack():vTips())}catch(err){el.innerHTML=fixHtml(err)}if(view==="stay")setTimeout(stayMap,0);else if(document.body.style.overflow==="hidden")document.body.style.overflow="";
+  if(view==="food"){
+    $("budget").value=String(priceCap);
+    $("meat").value=meatFilter;
+    $("meat").querySelector('[value="pork"]').disabled=!!store.foodNoPork;
+  }
+  if(view==="day"){
+    const active=el.querySelector('.g-days [aria-pressed=true]');
+    if(active)active.parentNode.scrollLeft=active.offsetLeft-active.parentNode.clientWidth/2+active.clientWidth/2;
+  }
   if(keepScroll)window.scrollTo(0,y);else window.scrollTo(0,0)}
 function parseHash(){
   var h=(location.hash||"").replace("#","");if(h.indexOf("plan=")===0){var po=decodePlan(h.slice(5));try{history.replaceState(null,"","#settings")}catch(e){}if(po){pendImp=po;impMsg=""}h="settings"}var m=h.match(/^day-(\d+)$/);
-  buildItin();if(m&&ITIN[+m[1]-1]){view="day";cur=+m[1]-1;mapSg=ITIN[cur].sg;mapDay="all"}else if(/^tip-/.test(h)){view="tips";try{tipSec=decodeURIComponent(h.slice(4))}catch(e){tipSec=null}}else if(/^more-(events|save|food)$/.test(h)){view="more";moreTab=h.slice(5)}else if(["trip","map","list","tips","stay","more","settings","pack"].indexOf(h)>-1){view=h;if(h==="tips")tipSec=null;if(h==="more")moreTab="events"}else view="list"}
+  buildItin();
+  if(!h||h==="plan")m=["",activeIndex()+1];
+  if(h==="more-food")h="food";
+  if(m&&ITIN[+m[1]-1]){
+    view="day";cur=+m[1]-1;mapSg=ITIN[cur].sg;mapDay=cur;
+    store.lastDate=ITIN[cur].date;save();
+  }else if(/^tip-/.test(h)){view="tips";try{tipSec=decodeURIComponent(h.slice(4))}catch(e){tipSec=null}}else if(/^more-(events|save|food)$/.test(h)){view="more";moreTab=h.slice(5)}else if(["explore","food","tools","trip","map","list","tips","stay","more","settings","pack"].indexOf(h)>-1){view=h;if(h==="tips")tipSec=null;if(h==="more")moreTab="events"}else view="list"}
 function go(hash){if(location.hash==="#"+hash){parseHash();render();return}location.hash=hash}
-function curH(){return(location.hash||"").replace("#","")||"list"}
+function curH(){return(location.hash||"").replace("#","")||"plan"}
 window.addEventListener("hashchange",function(){
   var nh=curH(),back=false;if(lastH!=null)SCR[lastH]=window.pageYOffset;
   if(NAVS.length>1&&NAVS[NAVS.length-2]===nh){NAVS.pop();back=true}else if(NAVS[NAVS.length-1]!==nh)NAVS.push(nh);
   lastH=nh;closeDetail(true);parseHash();render();
   if(back&&SCR[nh]!=null&&view!=="map"){var y=SCR[nh];requestAnimationFrame(function(){window.scrollTo(0,y)})}});
-function hTitle(h){var m;if(!h||h==="list")return"Itinerary";if(h==="trip")return"Day ideas";if(h==="map")return"Map";if(h==="tips")return"Tips";if(h==="settings")return"Settings";if(h==="stay")return"Trip details";if(h==="pack")return"Packing list";
+function hTitle(h){var m;if(h==="plan")return"Plan";if(h==="tools")return"My trip";if(h==="explore")return"Explore";if(h==="food")return"Food";if(!h||h==="list")return"Itinerary";if(h==="trip")return"Day ideas";if(h==="map")return"Map";if(h==="tips")return"Tips";if(h==="settings")return"Settings";if(h==="stay")return"Trip details";if(h==="pack")return"Packing list";
   if(m=h.match(/^day-(\d+)$/))return"Day "+m[1];if(m=h.match(/^more-(\w+)$/))return({events:"Events",save:"Save money",food:"Food"})[m[1]]||"Tips";if(h==="more")return"Events";
   if(/^tip-/.test(h)){var t="";try{t=decodeURIComponent(h.slice(4))}catch(e){}return(TIS[t]||"Tips")}return"Back"}
 function navBar(fb,right,center){var pv=NAVS.length>1?NAVS[NAVS.length-2]:fb;return'<div class="nav"><button class="nb" data-act="back" data-f="'+fb+'">'+ic(IC.back)+'<span>'+esc(hTitle(pv))+'</span></button><span class="t">'+(center||"")+'</span>'+(right||'<span class="navsp"></span>')+'</div>'}
 window.addEventListener("popstate",function(){if(!$("detail").hidden&&!(history.state&&history.state.detail))closeDetail(true)});
 
 /* ---------- actions ---------- */
-function addDay(){if(view==='day'&&ITIN[cur])return ITIN[cur].date;if(view==='map'&&mapDay!=='all'&&ITIN[mapDay])return ITIN[mapDay].date;return null}
-function toggleAdd(id){var on=!store.list[id],un=null;store.ld=store.ld||{};if(on){store.list[id]=true;var dd=addDay();if(dd)store.ld[id]=dd}else{var pd0=store.done[id],pl0=store.ld[id];un=function(){store.list[id]=true;if(pd0)store.done[id]=pd0;if(pl0)store.ld[id]=pl0;save();toast("Back in your itinerary");refresh()};delete store.list[id];delete store.done[id];delete store.ld[id]}save();toast(on?"Added to Itinerary":"Removed from Itinerary",un);refresh()}
+function addDay(){if(view==="explore"&&exploreMode==="ideas")return ITIN[cur].date;if(view==='day'&&ITIN[cur])return ITIN[cur].date;if(view==='map'&&mapDay!=='all'&&ITIN[mapDay])return ITIN[mapDay].date;return null}
+function toggleAdd(id){var on=!store.list[id],un=null;store.ld=store.ld||{};if(on){store.list[id]=true;var dd=addDay();if(dd)store.ld[id]=dd}else{var pd0=store.done[id],pl0=store.ld[id];un=function(){store.list[id]=true;if(pd0)store.done[id]=pd0;if(pl0)store.ld[id]=pl0;save();toast("Back in your itinerary");refresh()};delete store.list[id];delete store.done[id];delete store.ld[id]}save();toast(on?"Added · "+(dd?fd(dd):dl(P[id])):"Removed from Itinerary",un);refresh()}
 function refresh(){
-  if(view==="map"){drawMap(false);if(selId)openSheet(selId);var n=totalList(),bd=$("tabbadge");bd.textContent=n;bd.hidden=!n}else render(true);
+  if(view==="map"){if(selId)openSheet(selId);else drawMap(false);var n=totalList(),bd=$("tabbadge");bd.textContent=n;bd.hidden=!n}else render(true);
   if(!$("detail").hidden&&detailId)openDetail(detailId)}
 function parseHotel(raw){
   var s=(raw||"").trim(),m;if(!s)return{err:"Paste a Google Maps link or two numbers (lat, lng), or use GPS."};
@@ -2120,7 +2352,19 @@ document.addEventListener("click",function(e){
    case"tip-open":go("tip-"+encodeURIComponent(t.getAttribute("data-t")));break;
    case"tip-back":tipSec=null;render();break;
    case"tip-more":go("more-"+t.getAttribute("data-m"));break;
-   case"tab":go(t.getAttribute("data-s"));break;
+   case"tab":{
+     const key=t.dataset.s;
+     if(key==="plan")go("day-"+(cur+1));
+     else if(key==="explore"){
+       exploreCity=ITIN[cur].b;exploreMode="all";query="";go("explore");
+     }
+     else if(key==="map"){
+       if(view!=="map"){mapSg=ITIN[cur].sg;mapDay=cur;selId=null}
+       go("map");
+     }else go(key);
+     break;
+   }
+   case"category-map":explore();break;
    case"undo":{$("toast").hidden=true;clearTimeout(toastT);if(lastUndo){var uf=lastUndo;lastUndo=null;uf()}break}
    case"list-edit":listEdit=!listEdit;render(true);break;
    case"back":{if(NAVS.length>1)history.back();else go(t.getAttribute("data-f")||"list");break}
@@ -2144,10 +2388,10 @@ document.addEventListener("click",function(e){
    case"daymap":mapSg=ITIN[cur].sg;mapDay=cur;selId=null;go("map");break;
    case"showmap":{var s=P[id];closeDetail();mapSg=ITD[id]!=null?ITIN[ITD[id]].sg:"all";mapDay=ITD[id]!=null?ITD[id]:"all";selId=id;go("map");break}
    case"mapcity":{var mc=t.getAttribute("data-c");mapSg=mc==="all"?"all":+mc;mapDay="all";mapUpdate(true);break}
-   case"mapday":{var d=t.getAttribute("data-d");if(d==="all")mapDay="all";else{mapDay=+d;if(ITIN[mapDay])mapSg=ITIN[mapDay].sg}mapUpdate(true);break}
+   case"mapday":{if(t.dataset.d!=="all"){cur=Number(t.dataset.d);store.lastDate=ITIN[cur].date;save()}var d=t.getAttribute("data-d");if(d==="all")mapDay="all";else{mapDay=+d;if(ITIN[mapDay])mapSg=ITIN[mapDay].sg}mapUpdate(true);break}
    case"zin":if(map)map.zoomIn();break;case"zout":if(map)map.zoomOut();break;
    case"sheetx":closeSheet();break;
-   case"locate":if(store.me&&store.meOn!==false){store.meOn=false;save();drawMap(false);t.setAttribute("aria-pressed","false")}else gps(function(g){store.me=g;store.meOn=true;save();t.setAttribute("aria-pressed","true");drawMap(false);if(map)map.setView([g.lat,g.lng],15)});break;
+   case"locate":locate();break;
    case"hotel-edit":hotelEdit=t.getAttribute("data-c");render(true);break;
    case"hotel-clear":delete store.hotels[t.getAttribute("data-c")];save();hotelEdit=t.getAttribute("data-c");render(true);break;
    case"hotel-save":{var r=parseHotel($("hin").value);if(r.err){$("hmsg").textContent=r.err;break}store.hotels[t.getAttribute("data-c")]=r;save();hotelEdit=null;render(true);break}
@@ -2161,7 +2405,7 @@ document.addEventListener("click",function(e){
    case"pack-tab":packTab=t.getAttribute("data-t");render(true);break;
    case"pack-tick":{var pid=t.getAttribute("data-id");store.pack=store.pack||{};if(store.pack[pid])delete store.pack[pid];else store.pack[pid]=1;save();render(true);break}
    case"more-tab":moreTab=t.getAttribute("data-t");render(true);break;
-   case"food-nopork":store.foodNoPork=!store.foodNoPork;save();render(true);break;
+
    case"install":if(deferredInstall){deferredInstall.prompt();deferredInstall=null}else{instHelp=!instHelp;render(true)}break;
    case"theme":store.theme=t.getAttribute("data-t");save();applyAll();render(true);break;
    case"fs":FS+=+t.getAttribute("data-d");store.fs=FS;save();applyAll();render(true);break;
@@ -2189,25 +2433,7 @@ var EVD=[
 function evDates(e){return e.a===e.b?fd(e.a):fd(e.a)+" – "+(e.b>"2026-12-31"?"into Jan":fd(e.b))}
 function evFits(e){var n=[];ITIN.forEach(function(D){if(D.date>=e.a&&D.date<=e.b&&(e.c===D.b||(D.kind==="move"&&e.c===D.mc)))n.push(D.i+1)});return n}
 function evOnDay(D,sp){return EVD.filter(function(e){return(e.k==="s")&&D.date>=e.a&&D.date<=e.b&&(e.c===D.b||(D.kind==="move"&&e.c===D.mc))})}
-var FDET={Veg:"Vegetarian",Fish:"Fish or seafood",Pork:"Pork",MaybePork:"Maybe pork",Meat:"Meat"};
-var FOOD=[
-  {c:"palma",h:"Mallorca",i:[
-    ["Coca de patata","A soft potato bun, often eaten with hot chocolate in Valldemossa.",["MaybePork"]],
-    ["Ensaimada","A Mallorcan pastry traditionally made with lard. Ask about the filling too.",["Pork"]],
-    ["Tumbet","A vegetable dish with aubergine, potato and pepper. Ask about accompaniments.",["Veg"]]
-  ]},
-  {c:"valencia",h:"Valencia",i:[
-    ["Paella valenciana","The traditional version commonly includes chicken and rabbit. Ask about the stock.",["Meat"]],
-    ["Paella de marisco","Seafood rice. Ask what stock is used.",["Fish"]],
-    ["Horchata","A chilled tiger-nut drink. Try it with fartons if the café serves them.",["Veg"]]
-  ]},
-  {c:"alicante",h:"Alicante",i:[
-    ["Arroz a banda","Rice cooked in fish stock. Ask how it is served.",["Fish"]],
-    ["Turrón de Jijona or Alicante","Try the softer Jijona and the crunchy Alicante styles.",["Veg"]],
-    ["Coca amb tonyina","A pastry filled with tuna and onion. Ask whether the pastry uses lard.",["Fish","MaybePork"]]
-  ]}
-];
-function fchip(t){return'<span class="ft ft-'+t.toLowerCase()+'">'+FDET[t]+'</span>'}
+
 function planCities(){var o=[];ITIN.forEach(function(D){if(o.indexOf(D.b)<0)o.push(D.b)});return o}
 function planTiles(){
   return'<div class="sech"><span>Plan</span></div><div class="group"><button class="row tap srow" data-act="stay-open">'+sI("bed","#007aff")+'<span class="grow"><span class="stt">Trip setup</span><span class="sm" style="display:block">Dates, nights, hotels, people and pace. Everything else is based on this.</span></span>'+ic(IC.fwd,"chev")+'</button></div>'}
@@ -2229,17 +2455,7 @@ function vMore(){
     ];
     T.forEach(function(g){h+='<div class="ed"><h2>'+esc(g[0])+'</h2><ul>'+g[1].map(function(x){return'<li>'+esc(x[0])+(x[1]?' <a href="'+x[1]+'" target="_blank" rel="noopener">Source</a>':'')+'</li>'}).join("")+'</ul></div>'});
     h+='<p class="foot">Prices and rules change. Check the official site before you pay.</p>';return h}
-  if(moreTab==="food"){
-    var np=!!store.foodNoPork;
-    h+='<div class="head"><h1>Food</h1><p class="sub">What to try in each city, tagged so you can choose at a glance. '+MORE_ASOF+'.</p></div>';
-    h+='<div class="group"><div class="row srow"><span class="grow"><span class="stt">Hide dishes with pork</span><span class="sm" style="display:block">Also hides “Maybe pork”</span></span>'+sSw(np,"food-nopork").replace('aria-label="Automatic updates"','aria-label="Hide dishes with pork"')+'</div></div>';
-    h+='<p class="foot">Tags show the usual recipe. Recipes differ, so ask when you order. A vegetarian dish can still use lard or meat broth.</p>';
-    var shownOff=false;
-    FOOD.slice().sort(function(x,y){return(pc.indexOf(x.c)<0&&x.c!=="all"?1:0)-(pc.indexOf(y.c)<0&&y.c!=="all"?1:0)}).forEach(function(g){
-      var items=g.i.filter(function(x){return!(np&&(x[2].indexOf("Pork")>-1||x[2].indexOf("MaybePork")>-1))});
-      var off=g.c!=="all"&&pc.indexOf(g.c)<0;if(off&&!shownOff){shownOff=true;h+='<div class="sech"><span>Not on your route</span></div>'}
-      h+='<div class="ed"><h2>'+esc(g.h)+'</h2>'+(items.length?'<dl class="dish">'+items.map(function(x){return'<dt>'+esc(x[0])+'<span class="fts">'+x[2].map(fchip).join("")+'</span></dt><dd>'+esc(x[1])+'</dd>'}).join("")+'</dl>':'<p class="sm">All dishes here are hidden by your filter.</p>')+'</div>'});
-    return h}
+
   h+='<div class="head"><h1>Events</h1><p class="sub">Markets and events for 25–31 December. '+MORE_ASOF+'. Dates can change, so check the source.</p></div>';
   var shown=false;
   CKEYS.slice().sort(function(x,y){return(pc.indexOf(x)<0?1:0)-(pc.indexOf(y)<0?1:0)}).forEach(function(c){
@@ -2253,7 +2469,7 @@ function vMore(){
   return h}
 
 /* ================= PHASE 1: update, backup, where to stay ================= */
-var APP_VERSION="1.1.2",SCHEMA=3;
+var APP_VERSION="2.0.0",SCHEMA=3;
 function pad2(n){return("0"+n).slice(-2)}
 function today(){var d=new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())}
 var WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -2314,7 +2530,7 @@ function migrate(){
 if(typeof loadErr!=="undefined"&&loadErr){var rr=restoreLatest();setTimeout(function(){toast(rr?"Your saved data was recovered from the backup of "+rr:"Saved data could not be read")},600)}
 var wasExisting=!!store.schema;
 migrate();dailyBackup(false);
-var NEWIN={"1.1.2":{trip:"Day 5 now uses the 13:23 train to Alicante, with waterfront stops after arrival."},"1.1.1":{trip:"Day 5 now has precise train station pins and clearer booking directions."},"1.1.0":{trip:"Day ideas now include exact public transport stops and more places you can add."}};
+var NEWIN={"2.0.0":{list:"Try the day planner, photo guide, map and budget food menus."},"1.1.2":{trip:"Day 5 now uses the 13:23 train to Alicante, with waterfront stops after arrival."},"1.1.1":{trip:"Day 5 now has precise train station pins and clearer booking directions."},"1.1.0":{trip:"Day ideas now include exact public transport stops and more places you can add."}};
 (function(){var seen=store.seenVer;
   if(seen!==APP_VERSION){
     if((seen||wasExisting)&&NEWIN[APP_VERSION]){store.newTabs=store.newTabs||{};Object.keys(NEWIN[APP_VERSION]).forEach(function(k){store.newTabs[k]={v:APP_VERSION,t:NEWIN[APP_VERSION][k]}})}
@@ -2452,7 +2668,7 @@ function vPack(){
   h+='<p class="foot">Choose a person above. <b>Home</b> holds the jobs to do before you leave. Ticks are saved on this phone and go with Send my plan.</p>';return h}
 /* ---------- share / import ---------- */
 var tipSec=null,pendImp=null,impMsg="";
-var SHKEYS=["stay","hotels","spot","list","done","pack","ld"];
+var SHKEYS=["favorites","orders","stay","hotels","spot","list","done","pack","ld"];
 function planCode(){var o={app:"spain26",v:APP_VERSION};SHKEYS.forEach(function(k){if(store[k]!==undefined)o[k]=store[k]});return btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
 function planLink(){return location.protocol==="file:"?planCode():location.origin+location.pathname+"#plan="+encodeURIComponent(planCode())}
 function decodePlan(txt){
@@ -2519,7 +2735,7 @@ function vSettings(){
   var mini='<div class="mseg" aria-label="Temperature unit">'+["C","F"].map(function(unit){
     return '<button data-act="temperature-unit" data-v="'+unit+'" aria-pressed="'+(temperatureUnit()===unit)+'">°'+unit+'</button>';
   }).join("")+'</div>';
-  var th=store.theme||"light",ac=store.accent||"green",ai=0;THEMES.forEach(function(t,k){if(t[0]===ac)ai=k});var nx=THEMES[(ai+1)%THEMES.length];
+  var th=store.theme||"light",ac=store.accent||"blue",ai=0;THEMES.forEach(function(t,k){if(t[0]===ac)ai=k});var nx=THEMES[(ai+1)%THEMES.length];
   var tb=function(k,t,svg){return'<button class="hb" data-act="theme" data-t="'+k+'" aria-label="'+t+'" aria-pressed="'+(th===k)+'"><svg viewBox="0 0 24 24">'+svg+'</svg></button>'};
   var hb='<div class="hbar hrow" id="settings">'+tb("light","Light",SIC.sun)+tb("dark","Dark",'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>')+tb("auto","Automatic",'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/>')+'<span class="hsep"></span><button class="hb t" data-act="fs" data-d="-1" aria-label="Smaller text">A−</button><button class="hb t" data-act="fs" data-d="1" aria-label="Larger text">A+</button><span class="hsep"></span><button class="hb" data-act="accent" data-a="'+nx[0]+'" aria-label="Change colour"><i class="cd" style="background:'+THEMES[ai][2]+'"></i></button></div>',h='<div class="head shead"><h1>Settings</h1>'+mini+'</div>'+hb,st=upd.state,ks=bkDates(),lastBk=ks.length?ks[ks.length-1]:null;
   h+=newBanner('settings');
@@ -2826,7 +3042,7 @@ function printHtml(){
     h+='<p><b>Getting there:</b> '+esc(D.trans)+'</p><p><b>Start:</b> '+esc(D.start)+'</p><p><b>Budget idea:</b> '+esc(D.th.budget)+' (estimate)</p>';
     var transport=transitRows(D);
     if(transport)h+='<h3>Public transport</h3>'+transport;
-    var pl=D.pl.concat(D.exo),mine=pl.filter(function(x){return store.list[x.id]}),rest=pl.filter(function(x){return !store.list[x.id]});
+    var pl=D.pl.concat(D.exo),mine=dayItems(D),rest=pl.filter(function(x){return !store.list[x.id]});
     if(!any){mine=D.pl;rest=D.exo}
     var row=function(x){return'<li><b>'+(store.done[x.id]?"✓ ":"")+esc(x.n)+'</b>'+(x.t?' · '+esc(x.t):'')+' · '+esc(x.c)+'<br>'+esc(x.why)+'<br>'+a(mapsPlace(x),"Google Maps")+(URLS[x.id]?' · '+a(URLS[x.id],"Official website"):'')+'</li>'};
     if(mine.length)h+='<h3>'+(any?'Your places':'Main stops')+'</h3><ul>'+mine.map(row).join("")+'</ul>';
@@ -2835,7 +3051,7 @@ function printHtml(){
     h+='<h3>Fun facts for the kids</h3><ul class="sm">'+D.th.facts.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>';
     h+='</section>';
   });
-  h+='<h2>Good to know</h2><ul class="sm"><li>Prices and times in this plan are estimates. Check opening hours on the official websites before you go.</li><li>Train tickets: '+a(SRC.renfe,"Renfe")+' · '+a(SRC.alsa,"ALSA buses")+'</li><li>Foods are marked “possibly made with pork” where that is likely. Ask when ordering.</li><li>Christmas markets: many stalls are cash only. Carry some euros.</li></ul>';
+  h+='<h2>Good to know</h2><ul class="sm"><li>Prices and times in this plan are estimates. Check opening hours on the official websites before you go.</li><li>Train tickets: '+a(SRC.renfe,"Renfe")+' · '+a(SRC.alsa,"ALSA buses")+'</li><li>Open Food for meat dishes, prices and directions. Check ingredients and holiday hours.</li><li>Christmas markets: many stalls are cash only. Carry some euros.</li></ul>';
   return h;
 }
 function printOpen(){
@@ -3008,7 +3224,469 @@ function updNotice(){
   return'<div class="callout" style="background:var(--accent-soft)"><b style="color:var(--accent)">Update ready</b>Version '+esc(upd.latest)+' is available. <button class="lnk" data-act="tab" data-s="settings">Install in Settings</button></div>';
 }
 
+const glyphs={
+  "arrow-right": "<svg\n  class=\"lucide lucide-arrow-right\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 12h14\" />\n  <path d=\"m12 5 7 7-7 7\" />\n</svg>\n",
+  "arrow-up-right": "<svg\n  class=\"lucide lucide-arrow-up-right\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M7 7h10v10\" />\n  <path d=\"M7 17 17 7\" />\n</svg>\n",
+  "arrow-left": "<svg\n  class=\"lucide lucide-arrow-left\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m12 19-7-7 7-7\" />\n  <path d=\"M19 12H5\" />\n</svg>\n",
+  "calendar-days": "<svg\n  class=\"lucide lucide-calendar-days\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M8 2v4\" />\n  <path d=\"M16 2v4\" />\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" />\n  <path d=\"M3 10h18\" />\n  <path d=\"M8 14h.01\" />\n  <path d=\"M12 14h.01\" />\n  <path d=\"M16 14h.01\" />\n  <path d=\"M8 18h.01\" />\n  <path d=\"M12 18h.01\" />\n  <path d=\"M16 18h.01\" />\n</svg>\n",
+  "train-front": "<svg\n  class=\"lucide lucide-train-front\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M8 3.1V7a4 4 0 0 0 8 0V3.1\" />\n  <path d=\"m9 15-1-1\" />\n  <path d=\"m15 15 1-1\" />\n  <path d=\"M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z\" />\n  <path d=\"m8 19-2 3\" />\n  <path d=\"m16 19 2 3\" />\n</svg>\n",
+  "ticket": "<svg\n  class=\"lucide lucide-ticket\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\" />\n  <path d=\"M13 5v2\" />\n  <path d=\"M13 17v2\" />\n  <path d=\"M13 11v2\" />\n</svg>\n",
+  "map": "<svg\n  class=\"lucide lucide-map\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\" />\n  <path d=\"M15 5.764v15\" />\n  <path d=\"M9 3.236v15\" />\n</svg>\n",
+  "map-pin": "<svg\n  class=\"lucide lucide-map-pin\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" />\n  <circle cx=\"12\" cy=\"10\" r=\"3\" />\n</svg>\n",
+  "navigation": "<svg\n  class=\"lucide lucide-navigation\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <polygon points=\"3 11 22 2 13 21 11 13 3 11\" />\n</svg>\n",
+  "plus": "<svg\n  class=\"lucide lucide-plus\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" />\n</svg>\n",
+  "check": "<svg\n  class=\"lucide lucide-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 6 9 17l-5-5\" />\n</svg>\n",
+  "circle-check": "<svg\n  class=\"lucide lucide-circle-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m9 12 2 2 4-4\" />\n</svg>\n",
+  "circle": "<svg\n  class=\"lucide lucide-circle\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n</svg>\n",
+  "compass": "<svg\n  class=\"lucide lucide-compass\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" />\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n</svg>\n",
+  "heart": "<svg\n  class=\"lucide lucide-heart\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" />\n</svg>\n",
+  "search": "<svg\n  class=\"lucide lucide-search\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"11\" cy=\"11\" r=\"8\" />\n  <path d=\"m21 21-4.3-4.3\" />\n</svg>\n",
+  "chevron-down": "<svg\n  class=\"lucide lucide-chevron-down\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m6 9 6 6 6-6\" />\n</svg>\n",
+  "chevron-right": "<svg\n  class=\"lucide lucide-chevron-right\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m9 18 6-6-6-6\" />\n</svg>\n",
+  "chevron-left": "<svg\n  class=\"lucide lucide-chevron-left\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m15 18-6-6 6-6\" />\n</svg>\n",
+  "x": "<svg\n  class=\"lucide lucide-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />\n</svg>\n",
+  "list-filter": "<svg\n  class=\"lucide lucide-list-filter\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 6h18\" />\n  <path d=\"M7 12h10\" />\n  <path d=\"M10 18h4\" />\n</svg>\n",
+  "sliders-horizontal": "<svg\n  class=\"lucide lucide-sliders-horizontal\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\" />\n  <line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\" />\n  <line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\" />\n  <line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\" />\n  <line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\" />\n  <line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\" />\n  <line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\" />\n  <line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\" />\n  <line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\" />\n</svg>\n",
+  "plane": "<svg\n  class=\"lucide lucide-plane\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\" />\n</svg>\n",
+  "bus-front": "<svg\n  class=\"lucide lucide-bus-front\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M4 6 2 7\" />\n  <path d=\"M10 6h4\" />\n  <path d=\"m22 7-2-1\" />\n  <rect width=\"16\" height=\"16\" x=\"4\" y=\"3\" rx=\"2\" />\n  <path d=\"M4 11h16\" />\n  <path d=\"M8 15h.01\" />\n  <path d=\"M16 15h.01\" />\n  <path d=\"M6 19v2\" />\n  <path d=\"M18 21v-2\" />\n</svg>\n",
+  "clock-3": "<svg\n  class=\"lucide lucide-clock-3\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <polyline points=\"12 6 12 12 16.5 12\" />\n</svg>\n",
+  "footprints": "<svg\n  class=\"lucide lucide-footprints\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\" />\n  <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\" />\n  <path d=\"M16 17h4\" />\n  <path d=\"M4 13h4\" />\n</svg>\n",
+  "sun": "<svg\n  class=\"lucide lucide-sun\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"4\" />\n  <path d=\"M12 2v2\" />\n  <path d=\"M12 20v2\" />\n  <path d=\"m4.93 4.93 1.41 1.41\" />\n  <path d=\"m17.66 17.66 1.41 1.41\" />\n  <path d=\"M2 12h2\" />\n  <path d=\"M20 12h2\" />\n  <path d=\"m6.34 17.66-1.41 1.41\" />\n  <path d=\"m19.07 4.93-1.41 1.41\" />\n</svg>\n",
+  "waves": "<svg\n  class=\"lucide lucide-waves\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\" />\n  <path d=\"M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\" />\n  <path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\" />\n</svg>\n",
+  "bookmark": "<svg\n  class=\"lucide lucide-bookmark\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\" />\n</svg>\n",
+  "route": "<svg\n  class=\"lucide lucide-route\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"6\" cy=\"19\" r=\"3\" />\n  <path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\" />\n  <circle cx=\"18\" cy=\"5\" r=\"3\" />\n</svg>\n",
+  "church": "<svg\n  class=\"lucide lucide-church\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 9h4\" />\n  <path d=\"M12 7v5\" />\n  <path d=\"M14 22v-4a2 2 0 0 0-4 0v4\" />\n  <path d=\"M18 22V5.618a1 1 0 0 0-.553-.894l-4.553-2.277a2 2 0 0 0-1.788 0L6.553 4.724A1 1 0 0 0 6 5.618V22\" />\n  <path d=\"m18 7 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.618a1 1 0 0 1 .553-.894L6 7\" />\n</svg>\n",
+  "camera": "<svg\n  class=\"lucide lucide-camera\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\" />\n  <circle cx=\"12\" cy=\"13\" r=\"3\" />\n</svg>\n",
+  "bed-double": "<svg\n  class=\"lucide lucide-bed-double\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8\" />\n  <path d=\"M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4\" />\n  <path d=\"M12 4v6\" />\n  <path d=\"M2 18h20\" />\n</svg>\n",
+  "utensils": "<svg\n  class=\"lucide lucide-utensils\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\" />\n  <path d=\"M7 2v20\" />\n  <path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\" />\n</svg>\n",
+  "mountain": "<svg\n  class=\"lucide lucide-mountain\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m8 3 4 8 5-5 5 15H2L8 3z\" />\n</svg>\n",
+  "trees": "<svg\n  class=\"lucide lucide-trees\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z\" />\n  <path d=\"M7 16v6\" />\n  <path d=\"M13 19v3\" />\n  <path d=\"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5\" />\n</svg>\n",
+  "landmark": "<svg\n  class=\"lucide lucide-landmark\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" />\n  <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" />\n  <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" />\n  <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" />\n  <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" />\n  <polygon points=\"12 2 20 7 4 7\" />\n</svg>\n",
+  "coffee": "<svg\n  class=\"lucide lucide-coffee\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 2v2\" />\n  <path d=\"M14 2v2\" />\n  <path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\" />\n  <path d=\"M6 2v2\" />\n</svg>\n",
+  "umbrella": "<svg\n  class=\"lucide lucide-umbrella\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M22 12a10.06 10.06 1 0 0-20 0Z\" />\n  <path d=\"M12 12v8a2 2 0 0 0 4 0\" />\n  <path d=\"M12 2v1\" />\n</svg>\n",
+  "panel-bottom": "<svg\n  class=\"lucide lucide-panel-bottom\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />\n  <path d=\"M3 15h18\" />\n</svg>\n",
+  "calendar-range": "<svg\n  class=\"lucide lucide-calendar-range\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" />\n  <path d=\"M16 2v4\" />\n  <path d=\"M3 10h18\" />\n  <path d=\"M8 2v4\" />\n  <path d=\"M17 14h-6\" />\n  <path d=\"M13 18H7\" />\n  <path d=\"M7 14h.01\" />\n  <path d=\"M17 18h.01\" />\n</svg>\n",
+  "list": "<svg\n  class=\"lucide lucide-list\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 12h.01\" />\n  <path d=\"M3 18h.01\" />\n  <path d=\"M3 6h.01\" />\n  <path d=\"M8 12h13\" />\n  <path d=\"M8 18h13\" />\n  <path d=\"M8 6h13\" />\n</svg>\n",
+  "rotate-ccw": "<svg\n  class=\"lucide lucide-rotate-ccw\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" />\n</svg>\n",
+  "backpack": "<svg\n  class=\"lucide lucide-backpack\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\" />\n  <path d=\"M8 10h8\" />\n  <path d=\"M8 18h8\" />\n  <path d=\"M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6\" />\n  <path d=\"M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\" />\n</svg>\n",
+  "train-track": "<svg\n  class=\"lucide lucide-train-track\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2 17 17 2\" />\n  <path d=\"m2 14 8 8\" />\n  <path d=\"m5 11 8 8\" />\n  <path d=\"m8 8 8 8\" />\n  <path d=\"m11 5 8 8\" />\n  <path d=\"m14 2 8 8\" />\n  <path d=\"M7 22 22 7\" />\n</svg>\n",
+  "focus": "<svg\n  class=\"lucide lucide-focus\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />\n  <path d=\"M3 7V5a2 2 0 0 1 2-2h2\" />\n  <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" />\n  <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" />\n  <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" />\n</svg>\n",
+  "square-arrow-out-up-right": "<svg\n  class=\"lucide lucide-square-arrow-out-up-right\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6\" />\n  <path d=\"m21 3-9 9\" />\n  <path d=\"M15 3h6v6\" />\n</svg>\n",
+  "binoculars": "<svg\n  class=\"lucide lucide-binoculars\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 10h4\" />\n  <path d=\"M19 7V4a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3\" />\n  <path d=\"M20 21a2 2 0 0 0 2-2v-3.851c0-1.39-2-2.962-2-4.829V8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2z\" />\n  <path d=\"M 22 16 L 2 16\" />\n  <path d=\"M4 21a2 2 0 0 1-2-2v-3.851c0-1.39 2-2.962 2-4.829V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2z\" />\n  <path d=\"M9 7V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3\" />\n</svg>\n",
+  "sparkles": "<svg\n  class=\"lucide lucide-sparkles\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" />\n  <path d=\"M20 3v4\" />\n  <path d=\"M22 5h-4\" />\n  <path d=\"M4 17v2\" />\n  <path d=\"M5 18H3\" />\n</svg>\n",
+  "gallery-vertical-end": "<svg\n  class=\"lucide lucide-gallery-vertical-end\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M7 2h10\" />\n  <path d=\"M5 6h14\" />\n  <rect width=\"18\" height=\"12\" x=\"3\" y=\"10\" rx=\"2\" />\n</svg>\n",
+  "book-open": "<svg\n  class=\"lucide lucide-book-open\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 7v14\" />\n  <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />\n</svg>\n"
+};
+const glyph=name=>glyphs[name]||"";
+const images={
+ p1:"24_0",v4:"50_0",a6:"52_0","a-luceros":"53_0","p-cort":"55_0",
+ p2:"1_0",p5:"2_1",p6:"2_1","p-almudaina":"33_0","p-llotja":"39_0","p-baths":"36_0","p-bellver":"11_0",
+ v1:"25_0",v2:"14_0",v3:"22_0",v5:"3_3",v6:"4_1",v7:"4_3","v-quart":"29_0","v-colon":"21_0","v-science":"4_1",
+ "v-monforte":"30_0","v-ceramics":"31_0","v-arts":"37_0","v-generalitat":"40_0","v-bio":"12_0","v-beach":"3_0","v-turia":"26_0",
+ a1:"5_1",a2:"5_10",a3:"10_0",a4:"5_5",a5:"5_0",a8:"19_0","a-carbonell":"20_1","a-nicolas":"27_0","a-marq":"34_0",
+ "a-santa-maria":"32_0","a-san-juan":"38_0","a-gomiz":"10_0"
+};
+const covers={d1:"0_0",d2:"2_1",d3:"25_0",d4:"3_1",d5:"5_10",d6:"5_0",d7:"10_0"};
+const shortNames={p1:"Plaça Major",p2:"La Seu, Palma",p5:"Valldemossa",p6:"Jardins Rei Joan Carles",
+ v1:"Plaça de la Reina",v2:"Torres de Serranos",v3:"Plaça de l’Ajuntament",v6:"City of Arts and Sciences",
+ a2:"Marina & Puerta del Mar",a5:"Santa Bárbara Castle",a7:"Christmas craft market",a8:"Mercado Central"};
+function photo(key,cls=""){
+  return key && tripPhotos[key] ? `<img class="${cls}" alt="" loading="lazy" src="${tripPhotos[key]}">`:"";
+}
+function thumbnail(p){
+  return photo(images[p.id],"g-thumb") || `<span class="g-icon g-thumb">${glyph(p.k==="eat"?"utensils":p.k==="view"?"camera":"landmark")}</span>`;
+}
+function toolButton(action,label,icon,id="",cls="g-icon"){
+  return `<button class="${cls}" data-act="${action}" data-id="${id}" aria-label="${esc(label)}">${glyph(icon)}</button>`;
+}
+function direct(p,caption=""){
+  return `<a href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking" aria-label="Directions to ${esc(p.n)}" class="${caption?"g-primary":"g-icon"}" target="_blank" rel="noopener">${glyph("navigation")}${caption}</a>`;
+}
+function heart(p){
+  const liked=!!store.favorites?.[p.id];
+  return `<button class="g-icon g-heart" data-act="favorite" data-id="${p.id}" aria-pressed="${liked}" aria-label="${liked?"Unsave":"Save"} ${esc(p.n)}">${glyph("heart")}</button>`;
+}
+function addStop(p){
+  const on=inList(p);
+  return toolButton("add",(on?"Remove ":"Add ")+p.n+(on?" from":" to")+" itinerary",on?"check":"plus",p.id,"g-icon g-add"+(on?" included":""));
+}
+function dayItems(d){
+  return listGroups().days.find(group=>group.D.date===d.date)?.items || [];
+}
+function dayName(d){return d.th.id==="d2"?"Valldemossa":SN(d.b)}
+function madridNow(){
+  const parts=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+  const get=type=>parts.find(p=>p.type===type).value;
+  return {date:get("year")+"-"+get("month")+"-"+get("day"),time:get("hour")+":"+get("minute")};
+}
+function activeIndex(){
+  const i=ITIN.findIndex(d=>d.date===madridNow().date);
+  return i>=0?i:Math.max(0,ITIN.findIndex(d=>d.date===store.lastDate));
+}
+function tripLeg(d){
+  const ids=dayTransit(d);
+  if(ids.includes("renfe") && d.date==="2026-12-29")
+    return ["train-front","Renfe Euromed 01101","13:23","15:40","València Nord","Alicante Terminal"];
+  if(ids.includes("valldemossa") && d.date==="2026-12-26")
+    return ["bus-front","TIB 203 · Port de Sóller","09:45","10:30","Palma Intermodal","Valldemossa"];
+  if(d.kind==="arrive" && d.date==="2026-12-25" && stay().arr==="PMI")return ["plane","Flight to Mallorca","","08:30","Hannover","Palma · PMI"];
+  if(d.kind==="move" && d.mc==="palma" && d.b==="valencia" && d.date==="2026-12-27")
+    return ["plane","Flight to Valencia","","≈09:00","Palma · PMI","Valencia · VLC"];
+  return null;
+}
+function minutes(t){return Number(t.slice(0,2))*60+Number(t.slice(-2))}
+function ticket(d){
+  const leg=tripLeg(d);
+  const title=d.kind==="last" && dayTransit(d).includes("airport")?"C6 to Alicante airport":"Public transport";
+  if(!leg)return `<button class="g-line g-simple" data-act="transport"><span>${glyph("bus-front")}${title}</span>${glyph("chevron-right")}</button>`;
+  const [type,service,start,end,origin,destination]=leg;
+  return `<button class="g-ticket" data-act="transport">
+    <span class="g-line"><span>${glyph(type)}${service}</span><span>${start?hm(minutes(end)-minutes(start)):"Arrival"} ${glyph("chevron-right")}</span></span>
+    <span class="g-line times"><b>${start||origin}</b><span>${glyph("arrow-right")}</span><b>${end}</b></span>
+    <span class="g-line"><span>${start?origin:"Departure"}</span><span>${destination}</span></span>
+  </button>`;
+}
+function weatherLine(d){
+  const w=wxDay(d.date,d.th.id==="d2"?3:WXI[d.b]),point=d.th.id==="d2"?HUB.valldemossa:HUB[d.b];
+  const sunset=w?.sun||sunTimes(d.date,point.lat,point.lng)?.[1];
+  const forecast=w?ic(wxIcon(w.code))+deg(w.hi)+" / "+deg(w.lo)+(w.pp!=null?" · "+w.pp+"% rain":""):glyph("sun")+"Climate & forecast";
+  return `<button class="g-weather g-line" data-act="forecast"><span>${forecast}</span><span>Sunset ${sunset||"—"}</span></button>`;
+}
+function dayRow(p,next){
+  return `<div class="g-stop ${next?"upcoming":store.done[p.id]?"visited":""}">
+    <button class="g-time" data-act="done" data-id="${p.id}" aria-label="Toggle visited for ${esc(p.n)}" aria-pressed="${!!store.done[p.id]}">${store.done[p.id]?glyph("circle-check"):p.t||"Flex"}</button>
+    <button class="g-place" data-act="place" data-id="${p.id}">${thumbnail(p)}
+      <span><strong>${esc(shortNames[p.id]||p.n)}</strong><small>${next?'<b>Next · </b>':""}${esc(p.f.tm||p.cat||p.c)}</small></span></button>
+    ${direct(p)}</div>`;
+}
+function planner(d){
+  const items=dayItems(d),next=items.find(p=>!store.done[p.id]),now=madridNow();
+  const ideas=d.exo.filter(p=>!inList(p)&&images[p.id]).slice(0,2);
+  const current=d.date===now.date;
+  const calendar=ITIN.map(x=>`<button data-act="day" data-i="${x.i}" aria-label="${fd(x.date)}, ${esc(dayName(x))}" aria-pressed="${d.i===x.i}">${x.dow}<b>${Number(x.date.slice(-2))}</b></button>`).join("");
+  return `<div class="guide g-home">
+    <header class="g-cover">${photo(covers[d.th.id]||covers[TARR[d.b]])}
+      <div class="g-line"><button data-act="tab" data-s="list">Spain ${d.date.slice(0,4)} ${glyph("chevron-down")}</button>
+      <span>${toolButton("remind","Travel reminders","clock-3")}${toolButton("search-places","Search all places","search")}</span></div>
+      <div><b>${current?"Today":"Day "+(d.i+1)+" of "+ITIN.length} · ${fd(d.date)}</b><h1>${esc(dayName(d))}</h1></div>
+    </header>
+    <div class="g-days">${calendar}</div>
+    <div class="g-pad">
+      ${weatherLine(d)}${ticket(d)}
+      <div class="g-line g-section"><h2>${tripLeg(d)&&d.kind==="move"?"After arrival":"Your stops"}</h2><button class="g-link" data-act="ideas">${glyph("plus")}Add place</button></div>
+      ${items.map(p=>dayRow(p,p===next)).join("")||'<p class="g-sub">Add a stop to start this day.</p>'}
+      <div class="g-grid quick"><button class="g-simple" data-act="daymap">${glyph("map")}Day map</button><button class="g-simple" data-act="optimize">${glyph("route")}Optimise</button></div>
+      ${ideas.length?`<div class="g-line g-section suggestions"><h2>More ideas</h2><button class="g-link" data-act="ideas">See all ${glyph("arrow-right")}</button></div>
+      <div class="g-grid">${ideas.map(p=>postcard(p)).join("")}</div>`:""}
+      <button class="g-line g-simple" data-act="eat-here"><span>${glyph("utensils")}Budget meals in ${esc(SN(d.b))}</span>${glyph("chevron-right")}</button>
+      <div class="g-grid quick"><button class="g-link" data-act="remind">${glyph("clock-3")}Reminders</button><button class="g-link" data-act="tab" data-s="list">${glyph("list")}Whole trip</button></div>
+      ${updNotice()}
+    </div></div>`;
+}
+function focusBlock(id){
+  const target=$(id);
+  if(target)target.scrollIntoView({block:"start"});
+}
+function dayHeader(d){
+  return `<div class="g-anchor" id="forecast"><div class="sech"><span>Day details</span></div><p class="lede">${esc(d.title)}. ${esc(d.th.lede)}</p></div>`;
+}
+
+let exploreCity="", exploreMode="all", query="", nearPoint=null;
+function cityStrip(city,action){
+  return '<div class="g-chips">'+["",...CKEYS].map(k=>`<button data-act="${action}" data-id="${k}" aria-pressed="${city===k}">${k==="palma"?"Mallorca":k?SN(k):"All"}</button>`).join("")+'</div>';
+}
+function postcard(p,hero=false){
+  const d=itinPlace(p.id);
+  return `<article class="g-post ${hero?"lead":""}">
+    <button class="g-picture" data-act="place" data-id="${p.id}" aria-label="${esc(p.n)}">${photo(images[p.id])||glyph("map-pin")}</button>
+    ${hero?'<span class="g-stamp">'+esc(p.f.cy||SN(p.city))+'</span>':""}${heart(p)}
+    <div class="g-line"><button class="g-postname" data-act="place" data-id="${p.id}">
+      <strong>${esc(shortNames[p.id]||p.n)}</strong>
+      <small>${esc(hero?p.f.tm||p.c:SN(p.city))}${d?" · "+d.dm:""}</small></button>${addStop(p)}</div></article>`;
+}
+const featured=["p2","v6","a-carbonell","p-bellver","v1","a1","p5","a5","v-monforte","v7","a3","p-baths","v5","a8","v-bio"];
+function searchText(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
+function exploreResults(){
+  const filter=searchText(query.trim());
+  let matches=ALL.filter(p=>(!exploreCity||p.city===exploreCity) &&
+    (exploreMode!=="saved"||store.favorites?.[p.id]) &&
+    (exploreMode!=="free"||/^free/i.test(p.c)) &&
+    (exploreMode!=="ideas"||ITIN[cur].has[p.id]) &&
+    searchText([p.n,p.cat,p.why,p.f.cy,p.city,p.city==="palma"?"Mallorca":""].join(" ")).includes(filter));
+  if(!matches.length)return '<p class="g-note">No matching places. <button class="g-link" data-act="clear-search">Show all places</button></p>';
+  const grid=exploreMode==="all"&&!filter;
+  if(grid){
+    const rank=p=>featured.includes(p.id)?featured.indexOf(p.id):100;
+    matches.sort((a,b)=>rank(a)-rank(b));
+  }
+  if(exploreMode==="near"&&nearPoint)matches.sort((a,b)=>km(a,nearPoint)-km(b,nearPoint));
+  if(exploreMode==="ideas")matches.sort((a,b)=>Number(inList(a))-Number(inList(b)));
+  const cards=grid?matches.filter(p=>images[p.id]):[];
+  const rows=matches.filter(p=>!cards.includes(p));
+  return (cards.length?postcard(cards[0],true)+'<h2>More to explore</h2><div class="g-grid">'+cards.slice(1).map(p=>postcard(p)).join("")+'</div>':"")+
+    rows.map(p=>{
+      const distance=exploreMode==="near" && nearPoint?fmtKm(km(p,nearPoint))+" away · ":"";
+      return `<div class="g-stop"><button class="g-place" data-act="place" data-id="${p.id}">${thumbnail(p)}<span><strong>${esc(p.n)}</strong>
+        <small>${distance}${esc(itinPlace(p.id)?.dm||SN(p.city))} · ${esc(p.c)}</small></span></button>${heart(p)}${addStop(p)}</div>`;
+    }).join("");
+}
+function exploreView(){
+  return `<div class="guide g-explore">
+    <div class="g-line"><button class="g-link" data-act="tab" data-s="day-${cur+1}">${glyph("arrow-left")}${fd(ITIN[cur].date)}</button>
+    <button class="g-link" data-act="saved">${glyph("heart")}Saved</button></div>
+    <div class="g-line"><h1>${exploreMode==="ideas"?"Add to "+ITIN[cur].dm:exploreMode==="saved"?"Saved places":"Explore Spain"}</h1>${glyph("sun")}</div>
+    <label class="g-search">${glyph("search")}<input type="search" id="place-search" aria-label="Search places" value="${esc(query)}" placeholder="Search ${ALL.length} places"></label>
+    ${exploreMode==="ideas"?'<button class="g-link" data-act="clear-search">Browse the whole trip</button>':cityStrip(exploreCity,"region")}
+    <div class="g-filters">${[["all","All places"],["free","Free"],["near","Near me"]].map(([m,t])=>`<button data-act="category" data-id="${m}" aria-pressed="${exploreMode===m}">${t}</button>`).join("")}</div>
+    <div id="g-results">${exploreResults()}</div>
+    <button class="g-link" data-act="credits">Photo credits & sources</button>
+  </div>`;
+}
+document.addEventListener("input",e=>{
+  if(e.target.id!=="place-search")return;
+  query=e.target.value;
+  $("g-results").innerHTML=exploreResults();
+});
+function explore(mode="all"){
+  exploreCity="";query="";exploreMode=mode;
+  go("explore");
+}
+function sources(){
+  dialog("Credits",'<p>Photos from Wikimedia Commons, resized and displayed with responsive cropping under the linked licences.</p>'+photoCredits.map(([name,author,src,license,href])=>
+    `<p><a target="_blank" rel="noopener" href="${esc(src)}">${esc(name.replaceAll("_"," "))}</a> · ${esc(author)} · ${href?'<a href="'+esc(href)+'">'+esc(license)+'</a>':esc(license)}</p>`).join("")+
+    '<p>Weather by <a href="https://open-meteo.com/">Open-Meteo</a>. Maps by <a href="https://openfreemap.org/">OpenFreeMap</a>, OpenMapTiles and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p><details><summary>Lucide, DM Sans and Fraunces</summary><pre>'+esc(guideLicenses)+'</pre></details>');
+}
+
+const dining = [
+  ["palma","Bar Junior","Carrer de Cotoner 38B, Palma","https://barjuniorpalma.com/carta/bocatas",[
+    ["Bocadillo de sobrasada",3,"Pork","Half sandwich · €5 whole. Mallorcan cured pork spread with paprika on bread."],
+    ["Pepito de pollo",6.5,"Chicken","Hot chicken sandwich. The cheese version is €7."],
+    ["Pepito de lomo",6.5,"Pork","Hot pork loin sandwich. Add cheese for €0.50."]
+  ]],
+  ["palma","Bar Espanya","Carrer de Can Escursac, Palma","https://www.barespanya.es/carta",[
+    ["Patatas bravas con sobrasada",8.5,"Pork","Fried potatoes with spiced Mallorcan pork sausage. A tapa to share."],
+    ["Alitas de pollo",9.5,"Chicken","Chicken wings with Japanese barbecue sauce. Ask about the sauce or order it on the side."],
+    ["Coca de cebolla y sobrasada",10.5,"Pork","Mallorcan flatbread topped with onion and paprika-seasoned cured pork."]
+  ]],
+  ["palma","Sa Foganya","Via Blanquerna 5, Valldemossa","https://sa-foganya.es/es/carta",[
+    ["Pa amb oli con jamón",null,"Pork","Ask for the ham topping on country bread with tomato and olive oil. Confirm the price and available toppings before ordering."]
+  ]],
+  ["palma","Ca’n Uetam","Carrer d’Uetam, Valldemossa","https://canuetam.com/carta/",[
+    ["Llonguet de sobrassada",11.5,"Pork","Mallorcan bread roll with spiced pork sausage, honey and goat cheese. Breakfast until noon."]
+  ]],
+  ["valencia","Tu Arrocero · Correos","Calle Correos 6, Valencia","https://tuarrocero.com/tiendas/paella-para-llevar-centro-valencia-correos",[
+    ["Paella valenciana",5.9,"Chicken + rabbit","Takeaway portion. Rice with chicken, rabbit, green beans, garrofó beans and sofrito. The shop lists lunchtime collection from 11:00 to 15:30."]
+  ]],
+  ["valencia","Bar Nuevo Oslo","Carrer del Doctor Sanchis Sivera 7, Valencia","https://barnuevooslo.com/menu-bar-nuevo-oslo/",[
+    ["Croqueta de jamón",1.8,"Pork","One breaded, fried ham croquette with a creamy filling."],
+    ["Bocadillo de jamón y queso",7,"Pork","Serrano ham and cheese on bread. Sandwich only, from the popular almuerzo menu."]
+  ]],
+  ["valencia","La Esquinita del Turia","Carrer de l’Escriptor Rafael Ferreres, Valencia","https://laesquinitadelturia.com/menu",[
+    ["Pollastre",8.5,"Chicken","Chicken breast, egg, cheese and mayonnaise on bread."],
+    ["Brascada",9.5,"Beef + pork","Valencian sandwich with beef, griddled Serrano ham and caramelised onion."],
+    ["Chivito",9.5,"Pork","Pork loin, bacon, egg, cheese, lettuce, tomato and mayonnaise on bread."]
+  ]],
+  ["alicante","Cervecería Layton","Calle Alberola Romero 2, Alicante","https://layton.es/carta.php",[
+    ["Montadito de pechuga",2,"Chicken","One small bread roll with chicken breast. Pair two for a quick snack."],
+    ["Montado de ternera",2.2,"Beef","One small beef sandwich from the montaditos menu."],
+    ["Magro con tomate",6,"Pork","Pork loin simmered in tomato sauce. A hot tapa."],
+    ["Pechuga de pollo a la plancha",8.5,"Chicken","Grilled chicken breast with house potatoes and vegetables."],
+    ["Filete de ternera a la plancha",9.5,"Beef","Grilled beef steak with house potatoes and vegetables."]
+  ]],
+  ["alicante","El Merengue","Avenida Alfonso X El Sabio 44, Alicante","https://elmerengue.es/menu-item/pepito-de-ternera/",[
+    ["Pepito de ternera",3.5,"Beef","Beef in a small bread roll. A half sandwich costs €4 and a full sandwich €7.50."]
+  ]],
+  ["alicante","Pícaro 1999","Plaza Portal de Elche 4, Alicante","https://picaro1999.com/arroces/",[
+    ["Arroz de pollo de corral con ajetes",18,"Chicken","Thin-layer rice with free-range chicken and young garlic. Per person, two people minimum (€36 total)."]
+  ]]
+];
+let foodCity="", priceCap=10, meatFilter="";
+function dishList() {
+  const groups=dining.map(([city,name,address,menu,items])=>{
+    if(foodCity && city!==foodCity) return "";
+    const dishes=items.filter(([,price,meat])=>
+      (!priceCap || price!==null && price<=priceCap) &&
+      (!store.foodNoPork || !/pork/i.test(meat)) &&
+      (!meatFilter || meat.toLowerCase().includes(meatFilter)));
+    if(!dishes.length) return "";
+    const query=encodeURIComponent(name+" "+address+", Spain");
+    return `<article class="eatery">
+      <div class="g-line"><h2>${esc(name)}</h2>
+      <a class="g-icon" aria-label="Find ${esc(name)} on Maps" href="https://www.google.com/maps/search/?api=1&query=${query}" target="_blank" rel="noopener">${glyph("navigation")}</a></div>
+      <div class="g-sub">${esc(address)}</div>
+      ${dishes.map(([dish,price,meat,ingredients])=>{
+        const image={"Paella valenciana":"16_0","Bocadillo de sobrasada":"17_0"}[dish];
+        return `<div class="meal">
+          <div class="g-line"><strong>${esc(dish)}</strong><b>${price===null?"Ask":money(price)}</b></div>
+          <div class="g-line">${photo(image,"food-photo")}<p><strong>${esc(meat)}</strong> · ${esc(ingredients)}</p></div></div>`;
+      }).join("")}
+      <a class="g-link" href="${menu}" target="_blank" rel="noopener">Restaurant menu ${glyph("arrow-up-right")}</a>
+    </article>`;
+  }).join("");
+  return groups || '<p class="g-note">No dishes match these filters. Try a higher budget or another meat.</p>';
+}
+function money(n){return "€"+n.toFixed(2).replace(/\.00$/,"")}
+function diningView(){
+  return `<div class="guide cookbook">
+    <div class="g-line"><h1>Local food</h1>${glyph("utensils")}</div>
+    <p class="g-sub">Meat dishes · menu prices per item or portion</p>
+    ${cityStrip(foodCity,"food-city")}
+    <div class="g-grid food-controls">
+      <label>Budget<select id="budget"><option value="5">Up to €5</option><option value="10">Up to €10</option><option value="0">All prices</option></select></label>
+      <label>Meat<select id="meat"><option value="">All meats</option><option value="chicken">Chicken</option><option value="beef">Beef</option><option value="pork">Pork</option></select></label>
+    </div>
+    <label class="pork"><input type="checkbox" id="no-pork" ${store.foodNoPork?"checked":""}> Hide dishes with pork</label>
+    <details class="g-note"><summary>Order in Spanish</summary><p lang="es">Solo carne, por favor. Sin pescado, marisco ni caldo de pescado o marisco. ¿Lleva alguno de estos ingredientes?</p><p>Meat only, please. Does this contain fish, seafood or stock made from either?</p></details>
+    <p class="g-sub">Check holiday hours, ingredients and prices before you order.${foodCity==="palma" && priceCap?" Select All prices for the Valldemossa option with an unlisted price.":""}</p>
+    <div id="restaurants">${dishList()}</div>
+  </div>`;
+}
+document.addEventListener("change",event=>{
+  if(view!=="food")return;
+  const control=event.target;
+  if(control.id==="budget")priceCap=Number(control.value);
+  else if(control.id==="meat")meatFilter=control.value;
+  else if(control.id==="no-pork"){
+    store.foodNoPork=control.checked;
+    if(store.foodNoPork && meatFilter==="pork")meatFilter="";
+    save();
+  }else return;
+  render(true);
+});
+
+function dialog(title,content){
+  const el=$("g-dialog");
+  el.innerHTML=`<div class="guide"><div class="g-line"><h2>${esc(title)}</h2>${toolButton("dismiss","Close","x")}</div>${content}</div>`;
+  if(!el.open)el.showModal();
+  el.scrollTop=0;
+}
+function routeCost(stops){
+  return stops.reduce((sum,p,i)=>i===0?0:sum+km(stops[i-1],p),0);
+}
+function sortedStops(group){
+  const order=store.orders?.[group.D.date];
+  if(!Array.isArray(order))return;
+  const rank=p=>order.includes(p.id)?order.indexOf(p.id):order.length;
+  group.items.sort((a,b)=>rank(a)-rank(b));
+}
+function optimize(){
+  const d=ITIN[cur], stops=dayItems(d), flexible=stops.filter(p=>!p.t&&!store.done[p.id]);
+  const ordered=stops.filter(p=>!flexible.includes(p));
+  // Insert untimed stops at the cheapest gap. Dated and visited stops keep their relative order.
+  for(const p of flexible){
+    let best=Infinity,at=0;
+    for(let i=0;i<=ordered.length;i++){
+      const cost=routeCost([...ordered.slice(0,i),p,...ordered.slice(i)]);
+      if(cost<best){best=cost;at=i}
+    }
+    ordered.splice(at,0,p);
+  }
+  const before=routeCost(stops), after=routeCost(ordered);
+  const shorter=before-after>0.01;
+  const summary=shorter?fmtKm(before)+" → "+fmtKm(after)+" between stops.":flexible.length?"Your current order is already as short as the suggestion.":"Add flexible places to fit them around your timed stops.";
+  const route=shorter?ordered:stops;
+  dialog("Optimise "+d.dm,`<p>${summary}</p>
+    <ol>${route.map(p=>'<li>'+esc(p.t||"Flex")+' · '+esc(p.n)+'</li>').join("")}</ol>
+    <p class="g-sub">Straight-line estimates. Timed stops stay in order. Check walking routes and allow time for detours.</p>
+    ${shorter?'<button class="g-primary" data-act="route-save">Use shorter order</button>':""}
+    ${store.orders?.[d.date]?'<button class="g-link" data-act="route-reset">Restore original order</button>':""}
+    <button class="g-link" data-act="route-add">Add places</button>`);
+  const accept=$("g-dialog").querySelector('[data-act="route-save"]');
+  if(accept)accept.onclick=()=>{
+    store.orders=store.orders||{};
+    store.orders[d.date]=ordered.map(p=>p.id);
+    save();$("g-dialog").close();render(true);
+  };
+}
+function travelEvents(){
+  const events=[];
+  for(const d of ITIN){
+    const leg=tripLeg(d);
+    if(leg?.[2])events.push([d,leg[2],leg[1],leg[0]==="train-front"?"València Estació del Nord, Carrer de Xàtiva 24":"Estació Intermodal, Palma"]);
+    if(leg?.[0]==="bus-front")events.push([d,"14:25","TIB 203 to Palma",TRANSIT_STOPS.valldemossaOut[0]]);
+    for(const p of dayItems(d)){
+      if(p.t && /^\d\d:\d\d$/.test(p.t))events.push([d,p.t,p.n,gmq(p)]);
+    }
+  }
+  return events;
+}
+function reminderView(){
+  const events=travelEvents();
+  dialog("Travel reminders",`<p>Import your timed stops and departures into your calendar. Choose a reminder before each event.</p>
+    <label>Alert me<select id="lead"><option value="15">15 minutes before</option><option value="30" selected>30 minutes before</option><option value="60">1 hour before</option></select></label>
+    <button class="g-primary" data-act="calendar" ${events.length?"":"disabled"}>Download ${events.length} events (.ics)</button>
+    <p class="g-sub">Times are local to Spain. Open the file in your calendar and check its alert settings. Flights with unknown departure times are excluded.</p>
+    ${events.map(([d,time,name])=>'<p><b>'+d.dm+' · '+time+'</b><br>'+esc(name)+'</p>').join("")}`);
+}
+function exportCalendar(){
+  const lead=Number($("lead").value);
+  const stamp=date=>date.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+  const clean=s=>s.replace(/\\/g,"\\\\").replace(/[,;]/g,"\\$&").replace(/\r?\n/g,"\\n");
+  const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Spain Trip//Planner//EN","CALSCALE:GREGORIAN"];
+  for(const [d,t,name,place] of travelEvents()){
+    const hour=Number(new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",hour:"2-digit",hourCycle:"h23"}).format(new Date(d.date+"T12:00Z")));
+    const start=new Date(Date.parse(d.date+"T"+t+"Z")-(hour-12)*3600000);
+    lines.push("BEGIN:VEVENT","UID:"+d.date+"-"+t.replace(":","")+"-"+encodeURIComponent(name)+"@spain26",
+      "DTSTAMP:"+stamp(new Date()),"DTSTART:"+stamp(start),"SUMMARY:"+clean(name),"LOCATION:"+clean(place),
+      "BEGIN:VALARM","TRIGGER:-PT"+lead+"M","ACTION:DISPLAY","DESCRIPTION:"+clean(name),"END:VALARM","END:VEVENT");
+  }
+  lines.push("END:VCALENDAR");
+  const data=lines.map(line=>line.match(/.{1,24}/gu).join("\r\n ")).join("\r\n")+"\r\n";
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([data],{type:"text/calendar;charset=utf-8"}));
+  a.download="Spain-reminders.ics";
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function otherTools(){
+  const links=[["list","Whole itinerary","calendar-days"],["trip","Day ideas","sun"],["stay","Trip details","bed-double"],["pack","Packing list","backpack"],["tips","Travel tips","book-open"],["more-events","Events","ticket"],["more-save","Save money","bookmark"],["settings","Settings & backup","sliders-horizontal"]];
+  return '<div class="guide toolbox"><h1>My trip</h1>'+links.map(([key,name,icon])=>`<button class="g-line" data-act="tab" data-s="${key}"><span>${glyph(icon)}${name}</span>${glyph("chevron-right")}</button>`).join("")+
+    '<button class="g-line" data-act="saved"><span>'+glyph("heart")+'Saved places</span></button><button class="g-line" data-act="remind"><span>'+glyph("clock-3")+'Travel reminders</span></button><button class="g-link" data-act="credits">Photo credits & sources</button></div>';
+}
+document.addEventListener("click",event=>{
+  const button=event.target.closest("[data-act]");
+  if(!button)return;
+  const {act,id}=button.dataset;
+  switch(act){
+    case "credits":sources();break;
+    case "dismiss":$("g-dialog").close();break;
+    case "transport":focusBlock("transport");break;
+    case "forecast":focusBlock("forecast");break;
+    case "remind":reminderView();break;
+    case "calendar":exportCalendar();break;
+    case "optimize":optimize();break;
+    case "route-reset":delete store.orders[ITIN[cur].date];save();$("g-dialog").close();render(true);break;
+    case "route-add":$("g-dialog").close();explore("ideas");break;
+    case "ideas":explore("ideas");break;
+    case "saved":explore("saved");break;
+    case "clear-search":explore();break;
+    case "search-places":explore();setTimeout(()=>$("place-search")?.focus(),90);break;
+    case "region":exploreCity=id;render();break;
+    case "food-city":foodCity=id;render();break;
+    case "eat-here":foodCity=ITIN[cur].b;go("food");break;
+    case "category":
+      if(id==="near"){
+        gps(point=>{
+          if(view!=="explore")return;
+          nearPoint=point;exploreMode="near";exploreCity="";render();
+        });
+      }else{exploreMode=id;render()}
+      break;
+    case "favorite":
+      store.favorites=store.favorites||{};
+      if(store.favorites[id]) delete store.favorites[id];else store.favorites[id]=true;
+      save();refresh();toast(store.favorites[id]?"Saved to favourites":"Removed from favourites");break;
+    case "map-next":case "map-prev":{
+      const stops=mapStops();
+      const at=stops.findIndex(p=>p.id===selId);
+      const next=at<0?0:(at+(act==="map-next"?1:-1)+stops.length)%stops.length;
+      if(stops[next])openSheet(stops[next].id);
+      break;
+    }
+  }
+});
+
 if(!hasSavedItinerary&&!loadErr){DAYS.forEach(function(day){day.stops.forEach(function(place){store.list[place.id]=true})});save()}
+buildItin();cur=activeIndex();
 NAVS=[curH()];lastH=curH();parseHash();render();loadWx();
 })();
 </script><script>if(location.protocol!=='file:'&&'serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script></body></html>

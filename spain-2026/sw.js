@@ -1,8 +1,8 @@
 const SHELL_PREFIX = "spain26-shell-";
-const SHELL_CACHE = SHELL_PREFIX + "1.1.2";
+const SHELL_CACHE = SHELL_PREFIX + "2.0.0";
 const TILE_CACHE = "spain26-tiles";
 const SHELL = [
-  "./", "./index.html", "./spain-standalone.html", "./manifest.webmanifest",
+  "./", "./index.html", "./guide.css", "./media.js", "./spain-standalone.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable.png", "./apple-touch-icon.png"
 ];
 
@@ -48,7 +48,7 @@ self.addEventListener("fetch", event => {
       return await fetch(request);
     } catch (error) {
       if (request.mode === "navigate") {
-        const indexUrl = new URL("./index.html", self.registration.scope);
+        const indexUrl = new URL("./index.html", "./guide.css", "./media.js", self.registration.scope);
         const fallback = await cache.match(indexUrl);
         if (fallback) return fallback;
       }
