@@ -154,3 +154,27 @@ html[data-theme=light] .g-explore{background:#fffaf0;color:#142e5c}
 @media(min-width:700px){.g-home,.g-explore,.cookbook,.toolbox{border-radius:25px;overflow:hidden}.g-home,.g-explore,.cookbook,.toolbox{margin-top:16px}.g-pad{padding-inline:26px}.g-cover{padding-inline:26px}.mdays{justify-content:center}.mdays button{max-width:82px}}
 @media(max-width:375px){.g-pad,.g-explore,.cookbook{padding-inline:12px}.g-stop{gap:6px}.guide .g-thumb{width:42px;height:46px}.g-place strong{font-size:.92rem}.g-chips button{padding:0 10px}.g-section h2{font-size:1.12rem}.g-cover{padding-inline:15px}.g-post strong{font-size:1rem}.g-days{padding-inline:9px}.g-place{gap:6px!important}.sheet .g-line{gap:5px}.sheet .g-primary{padding:10px 5px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.day-dining{margin:18px 0}
+.guide .day-meal{display:grid;width:100%;grid-template-columns:auto 1fr auto;align-items:center;text-align:left;gap:4px 10px;padding:14px 0;font-size:.88rem;font-weight:500;line-height:1.35;color:var(--fg)}
+.day-meal+.day-meal{border-top:1px solid var(--line)}
+.day-meal strong{font-size:1rem}
+.day-meal svg{color:var(--accent)}
+.day-meal .meal-type,.venue-head small{color:var(--accent);font-weight:750;font-size:.85rem}
+.day-meal span:not(.meal-type),.day-meal small{grid-column:1/-1}
+.day-meal small,.meal-where,.venue-info,.day-dining .g-sub{font-size:.82rem;color:var(--sub)}
+.day-dining .g-sub{margin:0}
+.venue-head h2{line-height:1.2;font-size:1.23rem;margin:3px 0}
+.venue-info{margin:2px 0 12px;line-height:1.36}
+.venue-info b,.venue-info small{display:block;font-size:.87rem;margin-top:5px}
+.venue-info b{color:var(--fg)}
+.venue-info+.g-line{gap:20px;padding-right:6px}
+.food-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.g-pin.dine{background:#a43f10;color:white}
+.g-pin.dine.active{outline-color:#a43f1045;background:#722708;box-shadow:0 0 0 2px #722708}
+#dining-tools{position:absolute;z-index:510;top:calc(68px + env(safe-area-inset-top,0px));left:14px;display:flex;gap:5px;max-width:calc(100% - 72px);overflow:auto;scrollbar-width:none;padding:2px 1px 5px}
+#dining-tools button{border:1px solid var(--line);border-radius:20px;min-height:38px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;font:700 .82rem var(--f);color:var(--fg);background:var(--card);box-shadow:0 2px 4px #17293717}
+#dining-tools button[aria-pressed=true]{color:white;background:#a43f10;border-color:#a43f10}
+#dining-tools svg{width:16px;height:16px}
+@media(max-width:370px){#dining-tools button{padding:0 6px;font-size:.76rem}#dining-tools{left:8px;gap:3px;max-width:calc(100% - 64px)}}
+@media(max-height:540px){#v-map .sheet{max-height:32dvh}#dining-tools{top:60px}}

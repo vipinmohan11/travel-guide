@@ -1460,7 +1460,7 @@ var DAYS=[
     stops:[
       S("p5","Plaça Cartoixa and Valldemossa lanes",39.7102,2.6220,"see","10:45","Free outside","m","Start by the former Charterhouse, then explore the lanes as they rise from the square.","Look for painted tiles and flower pots on the walls.",{tm:"1–1.5 h",tx:"Plan around the exterior. Check directly with the venue for holiday interior hours.",cy:"Valldemossa",i:["Plaça Cartoixa","Charterhouse exterior","Stone lanes"]}),
       S("p6","Jardins Rei Joan Carles and village views",39.7107,2.6218,"view","12:00","Free outdoors","g","A quiet pause by the Charterhouse and a view of the hills from the village edge.","Find paths lined with clipped hedges.",{tm:"30–45 min",cy:"Valldemossa",tp:"Skip exposed viewpoints if visibility is poor."}),
-      S("p7","Valldemossa lunch stop",39.7106,2.6226,"eat","12:45","Pay as ordered","m","Try pa amb oli with ham at Sa Foganya on Via Blanquerna. Confirm the topping and holiday opening first.","Find the return bus stop after lunch.",{tm:"45–75 min",cy:"Valldemossa",tx:"Holiday café hours vary.",i:["Pa amb oli with ham","Allow time for the return bus"]})
+      S("p7","Valldemossa lunch stop",39.709971,2.622814,"eat","12:45","Pay as ordered","m","Try grilled chicken or tumbet with pork loin at Ca’n Uetam. Sa Foganya on Via Blanquerna is another option. Check holiday hours.","Find the return bus stop after lunch.",{tm:"45–75 min",cy:"Valldemossa",tx:"Holiday café hours vary.",i:["Grilled chicken or tumbet with pork loin","Allow time for the return bus"]})
     ]
   },
   {
@@ -2074,7 +2074,7 @@ function flag(){
   return '<svg class="flag" viewBox="0 0 18 12" role="img" aria-label="Spain"><rect width="18" height="12" fill="#aa151b"/><rect y="3" width="18" height="6" fill="#f1bf00"/></svg>';
 }
 function dayFlags(){return flag()}
-var GM={p3:"Parc de la Mar, Palma",p5:"Plaça Cartoixa, Valldemossa",p7:"Sa Foganya, Via Blanquerna 5, Valldemossa",a7:"Passeig de Federico Soto, Alicante"};
+var GM={p3:"Parc de la Mar, Palma",p5:"Plaça Cartoixa, Valldemossa",p7:"Ca’n Uetam, Valldemossa",a7:"Passeig de Federico Soto, Alicante"};
 var URLS={p2:SRC.cathedral,p3:SRC.palmaMarket,p5:SRC.cartuja,p6:SRC.cartuja,v3:SRC.valEvents,v4:SRC.valMarket,v5:SRC.silk,
   v6:SRC.turia,v7:SRC.aquarium,a1:SRC.aliWalk,a3:SRC.aliWalk,a4:SRC.aliEvents,a5:SRC.castle,a6:SRC.aliWalk,
   a7:SRC.aliEvents,a8:SRC.aliWalk,a9:SRC.aliEvents};
@@ -2121,6 +2121,7 @@ function vMapHtml(){
       <option value="all">Whole trip</option>
       ${mapStays().map(x=>'<option value="'+x.g+'">'+esc(SN(x.c))+' · '+x.days[0].dm+'</option>').join("")}
     </select><button data-act="category-map" class="g-icon" aria-label="Find nearby places">${glyph("search")}</button></div>
+    <div class="guide" id="dining-tools"></div>
     <div class="mctl"><button data-act="zin" aria-label="Zoom in">+</button><button data-act="zout" aria-label="Zoom out">−</button>
     <button data-act="locate" id="locbtn" aria-label="Toggle live location" aria-pressed="false">${glyph("focus")}</button></div>
     </div><div class="sheet guide" id="sheet" hidden></div>
@@ -2165,8 +2166,12 @@ function drawMap(fit){
   if(!map)return;
   const route=mapStops(),day=ITIN[mapDay];
   const places=day?ALL.filter(p=>day.has[p.id]||route.includes(p)):mapScope();
-  const visible=day && route.length?route:places;
-  if(fit && visible.length)map.fitBounds(visible.map(p=>[p.lat,p.lng]),{paddingTopLeft:[54,85],paddingBottomRight:[60,48],maxZoom:16,animate:false});
+  mapAreaLabel();
+  const focusMeal=byVenue[selId] && mapMeals().find(m=>m.r.id===selId);
+  const venues=mapVenues();
+  $("dining-tools").innerHTML=diningTools();
+  const visible=day && route.length?route:[...places,...venues];
+  if(fit && visible.length)map.fitBounds(visible.map(p=>[p.lat,p.lng]),{paddingTopLeft:[52,133],paddingBottomRight:[60,48],maxZoom:16,animate:false});
   layer.clearLayers();
   if(day && route.length>1){
     const points=route.map(p=>[p.lat,p.lng]);
@@ -2175,22 +2180,33 @@ function drawMap(fit){
   }
   const occupied=[];
   const labels={a1:"Explanada",a2:"Marina",a3:"Postiguet",p1:"Plaça Major",p2:"La Seu",v2:"Serranos",a5:"Santa Bárbara"};
-  for(const p of places.slice().sort((a,b)=>Number(inList(b))-Number(inList(a)))){
+  // Give route stops priority, then restaurant pins, then optional sightseeing.
+  if(focusMeal && !focusMeal.anchor.id){
+    const a=focusMeal.anchor;
+    L.circleMarker(a,{radius:8,color:"white",weight:3,fillColor:"#006956",fillOpacity:1})
+      .bindTooltip(esc(a.n),{className:"g-pin-label",permanent:true,direction:"bottom",offset:[0,8],opacity:1}).addTo(layer);
+    occupied.push(map.latLngToLayerPoint(a));
+  }
+  const sorted=[...places.filter(p=>route.includes(p)),...venues,...places.filter(p=>!route.includes(p))];
+  for(const p of sorted){
+    const food=!!byVenue[p.id];
     const number=route.indexOf(p)+1,selected=p.id===selId;
-    const pin=L.divIcon({className:"pinw",html:'<div class="g-pin '+(number?"stage ":"")+(selected?"active":"")+'">'+(number||glyph("map-pin"))+'</div>',iconSize:[32,32]});
+    const pin=food?L.divIcon({className:"pinw restaurant-pin",html:'<div class="g-pin dine '+(selected?"active":"")+'">'+glyph("utensils")+'</div>',iconSize:[32,32]}):L.divIcon({className:"pinw",html:'<div class="g-pin '+(number?"stage ":"")+(selected?"active":"")+'">'+(number||glyph("map-pin"))+'</div>',iconSize:[32,32]});
     const point=map.latLngToLayerPoint([p.lat,p.lng]);
     let display=point;
-    if(day){
+    if(day || map.getZoom()>=13){
       for(let j=0;j<36 && occupied.some(q=>q.distanceTo(display)<34);j++){
         const radius=36*(1+Math.floor(j/12));
         display=point.add([radius*Math.cos(j*Math.PI/6),radius*Math.sin(j*Math.PI/6)]);
       }
       occupied.push(display);
+      if(number && (focusMeal?focusMeal.anchor.id===p.id:labels[p.id]))occupied.push(display.add([0,focusMeal?-24:24]));
       if(display!==point)L.polyline([[p.lat,p.lng],map.layerPointToLatLng(display)],{weight:1.5,color:"#006956",interactive:false}).addTo(layer);
     }
-    const marker=L.marker(map.layerPointToLatLng(display),{icon:pin,title:p.n,alt:p.n,zIndexOffset:selected?1500:number?500:0})
+    const marker=L.marker(map.layerPointToLatLng(display),{icon:pin,title:p.n,alt:p.n,zIndexOffset:selected?1500:number?500:food?350:0})
       .addTo(layer).on("click",()=>openSheet(p.id));
-    if(day && number && labels[p.id])marker.bindTooltip(labels[p.id],{className:"g-pin-label",direction:"bottom",offset:[0,18],permanent:true,opacity:1});
+    if(food && !focusMeal)marker.bindTooltip(esc(p.n),{direction:"top",offset:[0,-15]});
+    if(day && number && (focusMeal?focusMeal.anchor.id===p.id:labels[p.id]))marker.bindTooltip(esc(labels[p.id]||shortNames[p.id]||p.n),{className:"g-pin-label",direction:focusMeal?"top":"bottom",offset:[0,focusMeal?-18:18],permanent:true,opacity:1});
   }
   for(const [key,h] of Object.entries(store.hotels)){
     if(h && Number.isFinite(h.lat) && Number.isFinite(h.lng) && mapDays().some(d=>d.b===key))
@@ -2209,13 +2225,15 @@ function showCard(p){
     <div class="g-line">${toolButton("map-prev","Previous stop","chevron-left")}${direct(p,"Directions")}${addStop(p)}${toolButton("map-next","Next stop","chevron-right")}</div>`;
 }
 function openSheet(id){
+  if(byVenue[id])return restaurantSheet(byVenue[id]);
   showCard(P[id]);map.invalidateSize();drawMap(false);
-  map.panInside([P[id].lat,P[id].lng],{paddingTopLeft:[40,95],paddingBottomRight:[60,50]});
+  map.panInside([P[id].lat,P[id].lng],{paddingTopLeft:[40,134],paddingBottomRight:[60,50]});
 }
 function closeSheet(){
   if(!map||!$("sheet"))return;
+  const returnToDay=!!byVenue[selId] && mapDay!=="all";
   $("sheet").hidden=true;selId=null;
-  map.invalidateSize();drawMap(false);
+  map.invalidateSize();drawMap(returnToDay);
 }
 function mapShow(){
   endTracking();
@@ -2224,7 +2242,8 @@ function mapShow(){
   const selected=selId;
   initMap();
   mapUpdate(true);
-  if(selected && P[selected])openSheet(selected);
+  if(byVenue[selected])restaurantSheet(byVenue[selected],true);
+  else if(selected && P[selected])openSheet(selected);
 }
 
 /* ---------- detail ---------- */
@@ -2469,7 +2488,7 @@ function vMore(){
   return h}
 
 /* ================= PHASE 1: update, backup, where to stay ================= */
-var APP_VERSION="2.0.1",SCHEMA=3;
+var APP_VERSION="2.1.0",SCHEMA=3;
 function pad2(n){return("0"+n).slice(-2)}
 function today(){var d=new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())}
 var WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -3376,9 +3395,10 @@ function planner(d){
       <div class="g-line g-section"><h2>${tripLeg(d)&&d.kind==="move"?"After arrival":"Your stops"}</h2><button class="g-link" data-act="ideas">${glyph("plus")}Add place</button></div>
       ${items.map(p=>dayRow(p,p===next)).join("")||'<p class="g-sub">Add a stop to start this day.</p>'}
       <div class="g-grid quick"><button class="g-simple" data-act="daymap">${glyph("map")}Day map</button><button class="g-simple" data-act="optimize">${glyph("route")}Optimise</button></div>
+      ${mealPlan(d,items)}
       ${ideas.length?`<div class="g-line g-section suggestions"><h2>More ideas</h2><button class="g-link" data-act="ideas">See all ${glyph("arrow-right")}</button></div>
       <div class="g-grid">${ideas.map(p=>postcard(p)).join("")}</div>`:""}
-      <button class="g-line g-simple" data-act="eat-here"><span>${glyph("utensils")}Budget meals in ${esc(SN(d.b))}</span>${glyph("chevron-right")}</button>
+
       <div class="g-grid quick"><button class="g-link" data-act="remind">${glyph("clock-3")}Reminders</button><button class="g-link" data-act="tab" data-s="list">${glyph("list")}Whole trip</button></div>
       ${updNotice()}
     </div></div>`;
@@ -3462,36 +3482,41 @@ const dining = [
     ["Bocadillo de sobrasada",3,"Pork","Half sandwich · €5 whole. Mallorcan cured pork spread with paprika on bread."],
     ["Pepito de pollo",6.5,"Chicken","Hot chicken sandwich. The cheese version is €7."],
     ["Pepito de lomo",6.5,"Pork","Hot pork loin sandwich. Add cheese for €0.50."]
-  ]],
-  ["palma","Bar Espanya","Carrer de Can Escursac, Palma","https://www.barespanya.es/carta",[
+  ],"junior", 39.57156, 2.63718, "LD", "Santa Catalina · Usually closed Sundays. Confirm holiday hours."],
+  ["palma","Bar Espanya","Carrer de Can Escursac 12, Palma","https://www.barespanya.es/carta",[
     ["Patatas bravas con sobrasada",8.5,"Pork","Fried potatoes with spiced Mallorcan pork sausage. A tapa to share."],
     ["Alitas de pollo",9.5,"Chicken","Chicken wings with Japanese barbecue sauce. Ask about the sauce or order it on the side."],
     ["Huevos rotos con sobrasada",11.5,"Pork","Fried eggs over potatoes with Mallorcan spiced pork sausage."],
     ["Tabla de jamón ibérico",17.85,"Pork","A platter of thinly sliced cured Iberian ham to share. Price for the whole board."],
     ["Coca de cebolla y sobrasada",10.5,"Pork","Mallorcan flatbread topped with onion and paprika-seasoned cured pork."]
-  ]],
+  ],"espanya", 39.570915, 2.650925, "LD", "Can Escursac branch. Confirm Christmas service before visiting."],
   ["palma","Sa Foganya","Via Blanquerna 5, Valldemossa","https://sa-foganya.es/es/carta",[
     ["Pa amb oli con jamón",null,"Pork","Ask for the ham topping on country bread with tomato and olive oil. Confirm the price and available toppings before ordering."]
-  ]],
+  ],"foganya", 39.709794, 2.622219, "L", "Confirm the topping, price and seasonal hours."],
   ["palma","Ca’n Uetam","Carrer d’Uetam, Valldemossa","https://canuetam.com/carta/",[
+    ["Tumbet con lomo",14.9,"Pork","Mallorcan layers of potato and summer vegetables with pork loin."],
+    ["Pollo de corral Picantón",24.5,"Chicken","Grilled free-range chicken with potato and vegetables."],
     ["Llonguet de sobrassada",11.5,"Pork","Mallorcan bread roll with spiced pork sausage, honey and goat cheese. Breakfast until noon."]
-  ]],
+  ],"uetam", 39.709971, 2.622814, "L", "Check lunch service and allow time for the return bus."],
   ["valencia","Tu Arrocero · Correos","Calle Correos 6, Valencia","https://tuarrocero.com/tiendas/paella-para-llevar-centro-valencia-correos",[
     ["Paella valenciana",5.9,"Chicken + rabbit","Takeaway portion. Rice with chicken, rabbit, green beans, garrofó beans and sofrito. The shop lists lunchtime collection from 11:00 to 15:30."]
-  ]],
+  ],"arrocero", 39.469743, -0.374746, "L", "Takeaway · Normal pickup hours 11:00–15:30. Order ahead."],
   ["valencia","La Pizca de Sal","Plaça de Santa Úrsula 3, Valencia","https://lapizcadesal.es/arroces-valencia-centro/",[
     ["Paella valenciana",16.5,"Chicken + rabbit","Free-range chicken, rabbit and local green beans cooked with rice. Sit-down meal by Torres de Quart.",2],
     ["Arroz de secreto ibérico, boletus y alcachofas",19,"Pork","Iberian pork, porcini and artichoke rice. Choose seco for dry rice or meloso for a creamier texture.",2]
-  ]],
+  ],"pizca", 39.47587, -0.3834, "L", "Near Torres de Quart. Confirm service and reserve for two or more."],
+  ["valencia","Los Gómez · Correos","Calle Correos 10, Valencia","https://www.grupogomez.es/los-gomez/carta/",[
+    ["Entrecote de vaca madurada",24.9,"Beef","Grilled aged steak with fries and Padrón peppers."]
+  ],"gomez", 39.469761, -0.374342, "LD", "Correos branch near City Hall. Check holiday hours."],
   ["valencia","Bar Nuevo Oslo","Carrer del Doctor Sanchis Sivera 7, Valencia","https://barnuevooslo.com/menu-bar-nuevo-oslo/",[
     ["Croqueta de jamón",1.8,"Pork","One breaded, fried ham croquette with a creamy filling."],
     ["Bocadillo de jamón y queso",7,"Pork","Serrano ham and cheese on bread. Sandwich only, from the popular almuerzo menu."]
-  ]],
+  ],"oslo", 39.469133, -0.385474, "", "Morning sandwiches. Check the kitchen hours."],
   ["valencia","La Esquinita del Turia","Carrer de l’Escriptor Rafael Ferreres, Valencia","https://laesquinitadelturia.com/menu",[
     ["Pollastre",8.5,"Chicken","Chicken breast, egg, cheese and mayonnaise on bread."],
     ["Brascada",9.5,"Beef + pork","Valencian sandwich with beef, griddled Serrano ham and caramelised onion."],
     ["Chivito",9.5,"Pork","Pork loin, bacon, egg, cheese, lettuce, tomato and mayonnaise on bread."]
-  ]],
+  ],"esquinita", 39.454208, -0.359964, "LD", "Approximate street location. Confirm the entrance with the bar."],
   ["alicante","Cervecería Layton","Calle Alberola Romero 2, Alicante","https://layton.es/carta.php",[
     ["Montadito de pechuga",2,"Chicken","One small bread roll with chicken breast. Pair two for a quick snack."],
     ["Montado de ternera",2.2,"Beef","One small beef sandwich from the montaditos menu."],
@@ -3499,23 +3524,157 @@ const dining = [
     ["Pechuga de pollo a la plancha",8.5,"Chicken","Grilled chicken breast with house potatoes and vegetables."],
     ["Solomillo de ternera a la plancha",19.5,"Beef","Grilled beef tenderloin with house potatoes and vegetables."],
     ["Filete de ternera a la plancha",9.5,"Beef","Grilled beef steak with house potatoes and vegetables."]
-  ]],
+  ],"layton", 38.344269, -0.482553, "", "Possible winter closure. Call ahead before making a trip."],
   ["alicante","El Merengue","Avenida Alfonso X El Sabio 44, Alicante","https://elmerengue.es/menu-item/pepito-de-ternera/",[
     ["Pepito de ternera",3.5,"Beef","Beef in a small bread roll. A half sandwich costs €4 and a full sandwich €7.50."]
-  ]],
+  ],"merengue", 38.34664, -0.4895, "LD", "Near Luceros. Confirm holiday hours before visiting."],
   ["alicante","Pícaro 1999","Plaza Portal de Elche 4, Alicante","https://picaro1999.com/arroces/",[
     ["Arroz de pollo de corral con ajetes",18,"Chicken","Thin-layer rice with free-range chicken and young garlic.",2],
     ["Arroz de secreto ibérico y setas",19,"Pork","Thin-layer rice with Iberian pork and mushrooms.",2]
-  ]]
+  ],"picaro", 38.344247, -0.484026, "LD", "Mon–Thu from 14:00. Special 31 Dec hours. Check before booking."]
 ];
 let foodCity="", priceCap=30, meatFilter="";
+// Coordinates place approximate pins. Directions always use the restaurant and street.
+const restaurants=dining.map(([city,n,address,url,dishes,key,lat,lng,service,tip])=>
+  ({city,n,address,url,dishes,id:"eat-"+key,key,lat,lng,service,tip}));
+const byVenue=Object.fromEntries(restaurants.map(r=>[r.id,r]));
+let showDining=true;
+function meatOK(item){
+  return !store.foodNoPork || !/pork/i.test(item[2]);
+}
+function foodMatches(item){
+  const [,price,meat]=item;
+  return meatOK(item) && (!meatFilter || meat.toLowerCase().includes(meatFilter)) &&
+    (!priceCap || (price!==null && (priceCap===30 ? price<priceCap : price<=priceCap)));
+}
+function walking(r){
+  return "https://www.google.com/maps/dir/?api=1&travelmode=walking&destination="+encodeURIComponent(r.n+", "+r.address+", Spain");
+}
+function foodMapButton(r){
+  return `<button class="g-link" data-act="restaurant" data-id="${r.id}" aria-label="Show ${esc(r.n)} on trip map">${glyph("map")}Trip map</button>`;
+}
+function serve(item){
+  const [name,price,,,min]=item;
+  return esc(name)+" · "+(price===null?"Ask for price":money(price))+(min?" per person · "+min+" minimum ("+money(price*min)+")":"");
+}
+function mealsFor(d,items=dayItems(d)){
+  const nord={n:"València Nord",lat:39.46693,lng:-.37722};
+  const palma={n:"Palma Intermodal",lat:39.5759,lng:2.6546};
+  const luceros={n:"Luceros · C6",lat:38.3459,lng:-.4907};
+  const train=tripLeg(d)?.[0]==="train-front";
+  const village=d.th.id==="d2" && d.b==="palma";
+  const flight=d.kind==="last" && d.b==="alicante";
+
+  const weekday=new Date(d.date+"T12:00Z").getUTCDay();
+  const picks=[];
+  for(const dinner of [false,true]){
+    const slot=dinner?"Dinner":"Lunch";
+    const timed=items.filter(p=>p.id!=="p7" && p.t && /^\d\d:\d\d$/.test(p.t) && minutes(p.t)<=810);
+    let anchor=dinner?items.at(-1):timed.at(-1)||items[0];
+    let city=d.b,context="After",hint="";
+    if(train && !dinner){
+      city="valencia";anchor=nord;context="Before";
+      hint="Collect takeaway around noon. Leave time for the 13:23 train.";
+    }else if(village && dinner){
+      anchor=palma;hint="After the return bus to Palma.";
+    }else if(flight){
+      if(dinner){anchor=luceros;context="Before"}
+      hint=dinner?"Only for a late flight. Check the last C6 you can take.":"Only if time allows before your airport bus.";
+    }
+    if(!anchor){anchor=HUB[city];context="Near"}
+    else if(!dinner && !train && !timed.length)context="Near";
+    const candidates=restaurants.flatMap(r=>{
+      if(r.city!==(city==="valldemossa"?"palma":city) || !r.service.includes(dinner?"D":"L"))return [];
+      if(r.key==="junior" && weekday===0 || r.key==="pizca" && weekday===1)return [];
+      if(r.key==="picaro" && dinner && d.date.endsWith("-12-31"))return [];
+      const choices=r.dishes.filter(item=>meatOK(item) && item[1]!==null && item[1]<30 && !item[3].includes("Breakfast"));
+      const dish=choices.find(([name])=>name.startsWith("Huevos rotos") || name==="Pepito de pollo") || choices[0];
+      if(!dish)return [];
+      const dist=km(anchor,r);
+      if(dist>3)return [];
+      const repeat=picks.some(p=>p.r===r);
+      return [{r,dish,dist,score:dist+(repeat?1.1:0)}];
+    }).sort((a,b)=>a.score-b.score);
+    // Allow time to eat at a sit-down restaurant. Prefer collection for a tight connection.
+    const preferred=!dinner && (train?"arrocero":flight?"picaro":d.th.id==="d3"?"pizca":null);
+    const pick=candidates.find(p=>p.r.key===preferred && p.dist<=.85) || candidates[0];
+    if(!pick)continue;
+    const {r,dist,dish}=pick;
+    if(flight && !dinner && r.key==="picaro" && d.date.endsWith("-12-31"))hint="Lunch from 13:30 on 31 Dec. Skip if it cuts into your airport time.";
+    const stop=shortNames[anchor.id]||anchor.n;
+    if(!hint && r.key==="picaro")hint="Check rice availability when booking.";
+    if(!hint && r.key==="esquinita")hint="Look for the bar on Rafael Ferreres.";
+    if(!hint && r.key==="pizca")hint="Allow time for made-to-order paella.";
+    picks.push({r,dish,slot,hint,anchor,where:context+" "+stop+" · "+fmtKm(dist)});
+  }
+  return picks;
+}
+function mealPlan(d,items){
+  const meals=mealsFor(d,items);
+  return `<section class="day-dining">
+    <div class="g-line g-section"><h2>Where to eat</h2><button class="g-link" data-act="eat-here">Food guide ${glyph("arrow-right")}</button></div>
+    ${meals.map(({slot,r,dish,where,hint})=>`<button class="day-meal" data-act="meal-map" data-id="${r.id}">
+      <span class="meal-type">${slot}</span><strong>${esc(r.n)}</strong>${glyph("map")}
+      <span class="meal-where">${esc(where)}</span>
+      <span>${serve(dish)}</span>${hint?`<small>${esc(hint)}</small>`:""}</button>`).join("")}
+    <p class="g-sub">${meals.length<2?"No nearby match for every meal. ":""}Straight-line distances · Check holiday hours before going.</p></section>`;
+}
+function mapMeals(){
+  const d=ITIN[mapDay];
+  return d?mealsFor(d):[];
+}
+function mapAreaLabel(){
+  const day=ITIN[mapDay],r=byVenue[selId],select=$("scope");
+  let label=select.querySelector('[value="focus"]');
+  if(!day && !r){label?.remove();select.value=String(mapSg);return}
+  if(!label){
+    label=new Option("","focus");
+    label.disabled=true;
+    select.prepend(label);
+  }
+  const area=r?(r.address.endsWith("Valldemossa")?"Valldemossa":SN(r.city)):dayName(day);
+  label.textContent=area+(day?" · "+day.dm:" · Restaurants");
+  select.value="focus";
+}
+function diningTools(){
+  const meals=mapMeals();
+  return `<button class="dining-toggle" aria-pressed="${showDining}" data-act="toggle-food" aria-label="Show restaurants">${glyph("utensils")}Restaurants</button>`+
+    meals.map(({slot,r})=>`<button data-act="meal-map" data-id="${r.id}" aria-pressed="${selId===r.id}" title="${esc(r.n)}">${slot}</button>`).join("");
+}
+function mapVenues(){
+  if(!showDining)return [];
+  const d=ITIN[mapDay];
+  const areas=(d?[d]:mapDays()).map(x=>x.b==="valldemossa"?"palma":x.b);
+  if(d && tripLeg(d)?.[0]==="train-front")areas.push("valencia");
+  return restaurants.filter(r=>(mapSg==="all"||areas.includes(r.city)||selId===r.id) && r.dishes.some(meatOK));
+}
+function restaurantSheet(r,focus=false){
+  selId=r.id;
+  const rec=mapMeals().find(m=>m.r===r);
+  const item=rec?.dish||r.dishes.find(foodMatches)||r.dishes.find(meatOK);
+  const sheet=$("sheet");
+  sheet.hidden=false;
+  sheet.innerHTML=`<div class="g-line"><div class="venue-head">
+    <small>${rec?esc(rec.slot+" · "+rec.where):"Restaurant"}</small>
+    <h2>${esc(r.n)}</h2></div>${toolButton("sheetx","Close","x")}</div>
+    <div class="venue-info"><div>${esc(r.address)}</div>
+    ${item?`<b>${serve(item)}</b>`:""}
+    <small>${esc([rec?.hint,r.tip].filter(Boolean).join(" ")||"Check hours and kitchen availability before going.")}</small></div>
+    <div class="g-line"><a class="g-primary" href="${walking(r)}" target="_blank" rel="noopener">${glyph("navigation")}Directions</a>
+    <a class="g-link" href="${r.url}" target="_blank" rel="noopener">Menu ${glyph("arrow-up-right")}</a></div>`;
+  sheet.scrollTop=0;
+  map.invalidateSize();
+  if(focus && rec)map.fitBounds([r,rec.anchor],{paddingTopLeft:[55,148],paddingBottomRight:[83,75],maxZoom:16,animate:false});
+  else if(focus)map.setView([r.lat,r.lng],16,{animate:false});
+  else map.panInside([r.lat,r.lng],{paddingTopLeft:[45,130],paddingBottomRight:[65,40],animate:false});
+  drawMap(false);
+}
+
 function dishList() {
-  const groups=dining.map(([city,name,address,menu,items])=>{
+  const groups=restaurants.map(r=>{
+    const {city,n:name,address,url:menu,dishes:items}=r;
     if(foodCity && city!==foodCity) return "";
-    const dishes=items.filter(([,price,meat])=>
-      (!priceCap || (price!==null && (priceCap===30 ? price<priceCap : price<=priceCap))) &&
-      (!store.foodNoPork || !/pork/i.test(meat)) &&
-      (!meatFilter || meat.toLowerCase().includes(meatFilter)));
+    const dishes=items.filter(foodMatches);
     if(!dishes.length) return "";
     const query=encodeURIComponent(name+" "+address+", Spain");
     return `<article class="eatery">
@@ -3529,7 +3688,8 @@ function dishList() {
           ${minimum ? `<div class="g-sub">Per person · minimum ${minimum} people (${money(price*minimum)} total)</div>` : ""}
           <div class="g-line">${photo(image,"food-photo")}<p><strong>${esc(meat)}</strong> · ${esc(ingredients)}</p></div></div>`;
       }).join("")}
-      <a class="g-link" href="${menu}" target="_blank" rel="noopener">Restaurant menu ${glyph("arrow-up-right")}</a>
+      <div class="food-actions">${foodMapButton(r)}
+        <a class="g-link" href="${menu}" target="_blank" rel="noopener">Restaurant menu ${glyph("arrow-up-right")}</a></div>
     </article>`;
   }).join("");
   return groups || '<p class="g-note">No dishes match these filters. Try a higher budget or another meat.</p>';
@@ -3670,6 +3830,19 @@ document.addEventListener("click",event=>{
     case "clear-search":explore();break;
     case "search-places":explore();setTimeout(()=>$("place-search")?.focus(),90);break;
     case "region":exploreCity=id;render();break;
+    case "toggle-food":
+      showDining=!showDining;
+      if(!showDining && byVenue[selId])closeSheet();else drawMap(false);
+      break;
+    case "restaurant":case "meal-map":{
+      const r=byVenue[id];
+      if(!r)break;
+      showDining=true;
+      if(view==="map"){restaurantSheet(r,true);break}
+      if(view==="day"){mapDay=cur;mapSg=ITIN[cur].sg}
+      else {mapDay="all";mapSg=ITIN.find(d=>d.b===r.city)?.sg??"all"}
+      selId=id;go("map");break;
+    }
     case "food-city":foodCity=id;render();break;
     case "eat-here":foodCity=ITIN[cur].b;go("food");break;
     case "category":
@@ -3696,6 +3869,6 @@ document.addEventListener("click",event=>{
 
 if(!hasSavedItinerary&&!loadErr){DAYS.forEach(function(day){day.stops.forEach(function(place){store.list[place.id]=true})});save()}
 buildItin();cur=activeIndex();
-NAVS=[curH()];lastH=curH();parseHash();render();loadWx();
+NAVS=[curH()];lastH=curH();parseHash();if(view==="map"){mapSg=ITIN[cur].sg;mapDay=cur}render();loadWx();
 })();
 </script><script>if(location.protocol!=='file:'&&'serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script></body></html>
