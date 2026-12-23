@@ -2991,7 +2991,7 @@ function vMore(){
   return h}
 
 /* ================= PHASE 1: update, backup, where to stay ================= */
-var APP_VERSION="2.0.0",SCHEMA=3;
+var APP_VERSION="2.0.1",SCHEMA=3;
 function pad2(n){return("0"+n).slice(-2)}
 function today(){var d=new Date();return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate())}
 var WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -3988,6 +3988,8 @@ const dining = [
   ["palma","Bar Espanya","Carrer de Can Escursac, Palma","https://www.barespanya.es/carta",[
     ["Patatas bravas con sobrasada",8.5,"Pork","Fried potatoes with spiced Mallorcan pork sausage. A tapa to share."],
     ["Alitas de pollo",9.5,"Chicken","Chicken wings with Japanese barbecue sauce. Ask about the sauce or order it on the side."],
+    ["Huevos rotos con sobrasada",11.5,"Pork","Fried eggs over potatoes with Mallorcan spiced pork sausage."],
+    ["Tabla de jamón ibérico",17.85,"Pork","A platter of thinly sliced cured Iberian ham to share. Price for the whole board."],
     ["Coca de cebolla y sobrasada",10.5,"Pork","Mallorcan flatbread topped with onion and paprika-seasoned cured pork."]
   ]],
   ["palma","Sa Foganya","Via Blanquerna 5, Valldemossa","https://sa-foganya.es/es/carta",[
@@ -3998,6 +4000,10 @@ const dining = [
   ]],
   ["valencia","Tu Arrocero · Correos","Calle Correos 6, Valencia","https://tuarrocero.com/tiendas/paella-para-llevar-centro-valencia-correos",[
     ["Paella valenciana",5.9,"Chicken + rabbit","Takeaway portion. Rice with chicken, rabbit, green beans, garrofó beans and sofrito. The shop lists lunchtime collection from 11:00 to 15:30."]
+  ]],
+  ["valencia","La Pizca de Sal","Plaça de Santa Úrsula 3, Valencia","https://lapizcadesal.es/arroces-valencia-centro/",[
+    ["Paella valenciana",16.5,"Chicken + rabbit","Free-range chicken, rabbit and local green beans cooked with rice. Sit-down meal by Torres de Quart.",2],
+    ["Arroz de secreto ibérico, boletus y alcachofas",19,"Pork","Iberian pork, porcini and artichoke rice. Choose seco for dry rice or meloso for a creamier texture.",2]
   ]],
   ["valencia","Bar Nuevo Oslo","Carrer del Doctor Sanchis Sivera 7, Valencia","https://barnuevooslo.com/menu-bar-nuevo-oslo/",[
     ["Croqueta de jamón",1.8,"Pork","One breaded, fried ham croquette with a creamy filling."],
@@ -4013,21 +4019,23 @@ const dining = [
     ["Montado de ternera",2.2,"Beef","One small beef sandwich from the montaditos menu."],
     ["Magro con tomate",6,"Pork","Pork loin simmered in tomato sauce. A hot tapa."],
     ["Pechuga de pollo a la plancha",8.5,"Chicken","Grilled chicken breast with house potatoes and vegetables."],
+    ["Solomillo de ternera a la plancha",19.5,"Beef","Grilled beef tenderloin with house potatoes and vegetables."],
     ["Filete de ternera a la plancha",9.5,"Beef","Grilled beef steak with house potatoes and vegetables."]
   ]],
   ["alicante","El Merengue","Avenida Alfonso X El Sabio 44, Alicante","https://elmerengue.es/menu-item/pepito-de-ternera/",[
     ["Pepito de ternera",3.5,"Beef","Beef in a small bread roll. A half sandwich costs €4 and a full sandwich €7.50."]
   ]],
   ["alicante","Pícaro 1999","Plaza Portal de Elche 4, Alicante","https://picaro1999.com/arroces/",[
-    ["Arroz de pollo de corral con ajetes",18,"Chicken","Thin-layer rice with free-range chicken and young garlic. Per person, two people minimum (€36 total)."]
+    ["Arroz de pollo de corral con ajetes",18,"Chicken","Thin-layer rice with free-range chicken and young garlic.",2],
+    ["Arroz de secreto ibérico y setas",19,"Pork","Thin-layer rice with Iberian pork and mushrooms.",2]
   ]]
 ];
-let foodCity="", priceCap=10, meatFilter="";
+let foodCity="", priceCap=30, meatFilter="";
 function dishList() {
   const groups=dining.map(([city,name,address,menu,items])=>{
     if(foodCity && city!==foodCity) return "";
     const dishes=items.filter(([,price,meat])=>
-      (!priceCap || price!==null && price<=priceCap) &&
+      (!priceCap || (price!==null && (priceCap===30 ? price<priceCap : price<=priceCap))) &&
       (!store.foodNoPork || !/pork/i.test(meat)) &&
       (!meatFilter || meat.toLowerCase().includes(meatFilter)));
     if(!dishes.length) return "";
@@ -4036,10 +4044,11 @@ function dishList() {
       <div class="g-line"><h2>${esc(name)}</h2>
       <a class="g-icon" aria-label="Find ${esc(name)} on Maps" href="https://www.google.com/maps/search/?api=1&query=${query}" target="_blank" rel="noopener">${glyph("navigation")}</a></div>
       <div class="g-sub">${esc(address)}</div>
-      ${dishes.map(([dish,price,meat,ingredients])=>{
+      ${dishes.map(([dish,price,meat,ingredients,minimum])=>{
         const image={"Paella valenciana":"16_0","Bocadillo de sobrasada":"17_0"}[dish];
         return `<div class="meal">
           <div class="g-line"><strong>${esc(dish)}</strong><b>${price===null?"Ask":money(price)}</b></div>
+          ${minimum ? `<div class="g-sub">Per person · minimum ${minimum} people (${money(price*minimum)} total)</div>` : ""}
           <div class="g-line">${photo(image,"food-photo")}<p><strong>${esc(meat)}</strong> · ${esc(ingredients)}</p></div></div>`;
       }).join("")}
       <a class="g-link" href="${menu}" target="_blank" rel="noopener">Restaurant menu ${glyph("arrow-up-right")}</a>
@@ -4051,10 +4060,10 @@ function money(n){return "€"+n.toFixed(2).replace(/\.00$/,"")}
 function diningView(){
   return `<div class="guide cookbook">
     <div class="g-line"><h1>Local food</h1>${glyph("utensils")}</div>
-    <p class="g-sub">Meat dishes · menu prices per item or portion</p>
+    <p class="g-sub">Meat dishes · prices for one item or portion. Drinks and extras cost more.</p>
     ${cityStrip(foodCity,"food-city")}
     <div class="g-grid food-controls">
-      <label>Budget<select id="budget"><option value="5">Up to €5</option><option value="10">Up to €10</option><option value="0">All prices</option></select></label>
+      <label>Per person<select id="budget"><option value="30">Under €30</option><option value="5">Up to €5</option><option value="10">Up to €10</option><option value="0">All prices</option></select></label>
       <label>Meat<select id="meat"><option value="">All meats</option><option value="chicken">Chicken</option><option value="beef">Beef</option><option value="pork">Pork</option></select></label>
     </div>
     <label class="pork"><input type="checkbox" id="no-pork" ${store.foodNoPork?"checked":""}> Hide dishes with pork</label>

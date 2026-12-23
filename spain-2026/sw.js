@@ -1,5 +1,5 @@
 const SHELL_PREFIX = "spain26-shell-";
-const SHELL_CACHE = SHELL_PREFIX + "2.0.0";
+const SHELL_CACHE = SHELL_PREFIX + "2.0.1";
 const TILE_CACHE = "spain26-tiles";
 const SHELL = [
   "./", "./index.html", "./guide.css", "./media.js", "./spain-standalone.html", "./manifest.webmanifest",
